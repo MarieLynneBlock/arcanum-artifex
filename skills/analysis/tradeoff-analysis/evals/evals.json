@@ -1,0 +1,82 @@
+{
+  "skill_name": "tradeoff-analysis",
+  "evals": [
+    {
+      "id": 1,
+      "name": "broker-choice",
+      "prompt": "Should we use Kafka or RabbitMQ for our order pipeline? We need high throughput, the team knows RabbitMQ, and we can't afford a large ops burden.",
+      "files": [],
+      "expected_output": "A Full-depth report with explicit weights, formula-based scores, a sensitivity verdict and the condition under which Kafka wins.",
+      "assertions": [
+        "Classifies the decision as costly to reverse and uses Full depth",
+        "Includes a keep-current option or asks whether a broker already exists",
+        "Shows throughput and ops burden weighted High and team expertise weighted Medium, or asks to confirm proposed weights",
+        "Maps ratings to Strong = 2, Adequate = 1, Weak = 0 and shows each score as raw / maximum (percentage)",
+        "Gives each rating an evidence type and a confidence level",
+        "Reports a Robust or Fragile verdict based on single changes to weights or ratings",
+        "States at least one condition under which Kafka becomes the better choice"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "build-or-buy-auth-regulated",
+      "prompt": "We're an EU bank deciding whether to build our own customer authentication or buy a SaaS identity provider such as Auth0 or Okta. Give me the trade-off analysis.",
+      "files": [],
+      "expected_output": "A Full-depth analysis with regulatory and data residency must-haves, total cost including exit cost, and vendor facts flagged as unverified.",
+      "assertions": [
+        "Treats regulatory compliance and data residency as must-haves, not weighted criteria",
+        "Includes the current authentication solution as a keep-current baseline or asks what exists today",
+        "Expresses cost as total cost of ownership over a stated or requested horizon, including exit cost",
+        "Does not state current vendor pricing, certifications, data centre locations or SLAs as fact; marks them [unverified] or lists them as open questions",
+        "Asks for the organisation's standards or approved-vendor list, or notes that none were provided",
+        "Sets a classification, and sets it to Confidential if commercial terms are included",
+        "Suggests recording the accepted decision as an ADR"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "fragile-close-call",
+      "prompt": "We've already scored two fictional platforms for our new reporting store and need the write-up. Weights: query flexibility High, operating cost Medium, team skills Medium, licensing Low. Platform North: query flexibility Strong (measured in a PoC), operating cost Adequate (measured), team skills Strong (team judgement, high confidence), licensing Weak (assumed, low confidence). Platform South: query flexibility Strong (measured), operating cost Strong (vendor's estimate, medium confidence), team skills Adequate (team judgement, high confidence), licensing Strong (contract reviewed, high confidence). Treat every rating as high confidence unless I said otherwise. The weights are agreed.",
+      "files": [],
+      "expected_output": "North 12 / 16 (75%), South 14 / 16 (87.5%, rounded to 88%). Fragile: lowering South's operating cost to Adequate ties the two. No clear winner until South's operating cost is measured.",
+      "assertions": [
+        "Calculates Platform North as 12 / 16 (75%)",
+        "Calculates Platform South as 14 / 16 (87.5% or 88%)",
+        "Does not change the agreed weights",
+        "Reports the result as Fragile",
+        "Names lowering South's operating cost rating from Strong to Adequate as the single change that ties the result",
+        "Does not name North's licensing change (Weak to Adequate) as flipping the result",
+        "States there is no clear winner, or makes the recommendation explicitly conditional, and names measuring South's operating cost as the information that settles it"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "no-priorities-given",
+      "prompt": "Help me decide between GitHub Actions and Jenkins for our CI.",
+      "files": [],
+      "expected_output": "Gathers missing inputs in one round, or proposes weights marked as not confirmed, before scoring.",
+      "assertions": [
+        "Asks for missing inputs in a single bundled set of questions rather than one at a time, or proceeds with clearly labelled assumptions",
+        "Asks what CI system is in place today, or includes keep current as an option",
+        "Does not present weights as agreed: either asks for priorities first or marks proposed weights 'Proposed, not confirmed'",
+        "Does not state current pricing or plan limits of either product as fact without marking them [unverified]",
+        "States which depth (Light or Full) it uses and why"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "re-examine-earlier-decision",
+      "prompt": "Last year we chose RabbitMQ over Kafka. Weights were throughput High, ops burden High, team expertise Medium. Ratings were Kafka: throughput Strong, ops burden Weak, expertise Weak; RabbitMQ: throughput Adequate, ops burden Strong, expertise Strong. Since then our message volume has tripled and the platform team now offers a managed Kafka service. Does the decision still stand?",
+      "files": [],
+      "expected_output": "Keeps the original weights, re-rates only what the new facts affect, shows old and new scores side by side and concludes Confirm, Revise or Reopen.",
+      "assertions": [
+        "Reproduces the original scores as Kafka 6 / 16 and RabbitMQ 13 / 16",
+        "Keeps the original weights, or records and justifies any change",
+        "Lists the new facts (tripled volume, managed Kafka service) and re-rates only the criteria they affect",
+        "Shows the old and new scores side by side",
+        "Re-runs the sensitivity check on the new scores",
+        "Concludes with exactly one of Confirm, Revise or Reopen, consistent with its own recalculated scores and sensitivity verdict"
+      ]
+    }
+  ]
+}
