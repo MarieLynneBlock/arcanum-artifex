@@ -1,6 +1,6 @@
 # Criteria
 
-Pick the 5–8 that matter for this decision. Anything non-negotiable is a must-have, not a weighted criterion. Merge overlaps so nothing is counted twice. The text after each criterion is the evidence to ask for.
+The text after each criterion is the evidence to ask for.
 
 ## Catalogue
 
@@ -30,8 +30,6 @@ Pick the 5–8 that matter for this decision. Anything non-negotiable is a must-
 - Team skills: current expertise, training, hiring
 - Operability and observability: run effort, upgrades, on-call, fit with monitoring
 - Scalability and resilience: measured limits against expected load, recovery objectives
-
-Commercial and vendor evidence usually comes from vendors: anything not supplied by the user or checked with a tool in this session is `[unverified]`.
 
 ## Organisation overrides
 

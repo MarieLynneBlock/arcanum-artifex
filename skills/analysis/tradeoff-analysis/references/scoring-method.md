@@ -45,7 +45,7 @@ Compare the top two options, A (leader) and B (runner-up). Let the margin be `D 
 2. **Rating changes.** For each Low or Medium confidence rating of A or B, moving it one level (Strong ↔ Adequate, Adequate ↔ Weak) changes D by `± weight(c)`. Lowering A's rating or raising B's reduces D. Strong cannot go higher and Weak cannot go lower.
 3. **Verdict.** If any single change in steps 1 or 2 makes D zero or negative, the result is **Fragile**. List each such change. Otherwise it is **Robust**.
 
-Only single changes are tested. Say so in the report; two simultaneous changes can still flip a Robust result.
+Only single changes are tested; two simultaneous changes can still flip a Robust result.
 
 ## Worked example
 

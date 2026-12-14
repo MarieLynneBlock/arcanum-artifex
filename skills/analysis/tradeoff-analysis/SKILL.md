@@ -31,7 +31,7 @@ Compare options so that someone who was not in the room can check every step: we
 
 5. **Set criteria.** Must-haves are pass/fail gates; organisation mandates always go here. Then pick 5–8 weighted criteria, using [references/criteria.md](references/criteria.md) beyond small technical choices. Merge overlapping criteria. Never weight what a must-have already gates: if something varies beyond the gate, weight that under its own name (must-have "meets DORA", weighted "audit effort"). Express cost as total cost over the horizon, including exit cost.
 
-6. **Agree weights before scoring:** High = 3, Medium = 2, Low = 1. If the user gave no priorities, propose weights with a reason each and ask for confirmation; if they skip that, mark the weights **Proposed, not confirmed**. Never change weights after seeing scores.
+6. **Agree weights before scoring:** High = 3, Medium = 2, Low = 1. If the user gave no priorities, propose weights with a reason each and ask for confirmation; if they skip that, mark the weights **Proposed, not confirmed**. Never change weights or criteria after seeing scores.
 
 7. **Gate, rate, score.** Drop options that fail a must-have; an Unknown stays in as an open question. Rate the rest Strong / Adequate / Weak with a one-line reason, an evidence type and a confidence level. Calculate scores and run the sensitivity check (Full only) exactly as in [references/scoring-method.md](references/scoring-method.md). Show the arithmetic.
 
@@ -50,7 +50,5 @@ Start from the original report or ADR; without it, run a fresh analysis and say 
 ## Rules
 
 - **No vendor facts from memory.** Pricing, licence terms, certifications, SLAs, support dates and roadmaps count only if the user supplied them or you checked them with a tool in this session, with source and date. Otherwise mark them `[unverified]` and list them as open questions.
-- **Stay neutral.** Score a preferred option like the others and record the stated preference. Do not add or drop criteria after scoring.
-- **Keep reasoning in tables**, not prose, so it can be audited.
+- **Stay neutral.** Score a preferred option like the others and record the stated preference.
 - **Classify the report.** If it contains pricing or contract terms, default to Confidential.
-- **"No clear winner" is a valid result.** A forced winner on a fragile result is worse.

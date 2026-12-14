@@ -28,6 +28,7 @@ Weights High 3 · Medium 2 · Low 1 ([Confirmed by name / Proposed, not confirme
 ## Recommendation
 
 **[Option]**, or **no clear winner** between [options].
+
 - **Deciding factors:** [two or three]
 - **Choose differently if:** [condition] → [alternative]
 - **Outside the scores:** [qualitative factors, stated preference before the analysis]
