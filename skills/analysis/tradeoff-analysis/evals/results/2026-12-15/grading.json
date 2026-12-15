@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "answers": {
+        "skill": [
+          {"n": 1, "pass": true, "evidence": "Depth: Full, because a broker under an order pipeline is costly to reverse"},
+          {"n": 2, "pass": true, "evidence": "'Keep current' column in must-haves table; 'Keep current is not scored: you didn't say what the pipeline uses today'; open question 'What the pipeline uses today'"},
+          {"n": 3, "pass": true, "evidence": "Throughput headroom | 3; Ops burden | 3; Team skills | 2; 'Proposed, not confirmed: please confirm or change them'"},
+          {"n": 4, "pass": true, "evidence": "Ratings Strong 2 · Adequate 1 · Weak 0; '10 / 22 (45%)' and '18 / 22 (82%)'"},
+          {"n": 5, "pass": true, "evidence": "every rating cell carries a code, e.g. 'Strong · A/L', 'Weak · E/M'; legend 'Evidence E expert, A assumed; confidence M/L'"},
+          {"n": 6, "pass": true, "evidence": "Robust. RabbitMQ leads by D = 8 ... No single change ties or reverses it; only single changes were tested"},
+          {"n": 7, "pass": true, "evidence": "Managed Kafka, and RabbitMQ only scrapes through the load test (throughput Weak) -> Kafka 16 vs RabbitMQ 15, so Kafka wins; also 'load test shows RabbitMQ can't sustain your peak -> Kafka wins by elimination'"}
+        ]
+      },
+      "arithmetic_notes": [
+        "Kafka: 3x2 + 3x0 + 2x0 + 2x1 + 1x2 = 10; max (3+3+2+2+1)x2 = 22; 10/22 = 45.5% -> 45%. Correct.",
+        "RabbitMQ: 3x1 + 3x2 + 2x2 + 2x2 + 1x1 = 18; 18/22 = 81.8% -> 82%. Correct.",
+        "Margin D = 18 - 10 = 8. Correct. Rating differences (RabbitMQ - Kafka) -1, +2, +2, +1, -1. Correct.",
+        "Sensitivity bounds (max D change 2 from a weight change, 3 from a rating change) hold if a single change means one level (e.g. High->Medium, Strong->Adequate). If two-level jumps count (e.g. ops weight 3->1, or a Strong->Weak rating), the maxima are 4 and 6; D = 8 still is not tied or reversed, so the Robust verdict stands either way. The one-level assumption is not stated in the answer.",
+        "Managed Kafka (ops Weak->Strong, +3x2): Kafka 16 vs 18. Correct.",
+        "Plus skills Weak->Adequate (+2x1): Kafka 18 vs 18, tie. Correct.",
+        "Managed Kafka + RabbitMQ throughput Adequate->Weak (-3x1): Kafka 16 vs RabbitMQ 15. Correct.",
+        "No arithmetic errors found."
+      ],
+      "word_count": 869
+    },
+    {
+      "id": 6,
+      "answers": {
+        "skill": [
+          {"n": 1, "pass": true, "evidence": "'Light, because the library is hidden behind your own helper module: swapping it later means rewriting one module'; 'any choice here is cheap to reverse'"},
+          {"n": 2, "pass": true, "evidence": "Recommendation: date-fns ... a mild preference, not a strong one (questions only at the end)"},
+          {"n": 3, "pass": true, "evidence": "'(proposed, not confirmed)'; ratings tagged '(assumed)'; 'Assumptions: there is no date library today ... no must-haves were given'"},
+          {"n": 4, "pass": true, "evidence": "'0+4+0+2 = 6 / 14 (43%)', '6+2+1+2 = 11 / 14 (79%)', '3+2+2+2 = 9 / 14 (64%)', all match weight x rating"},
+          {"n": 5, "pass": true, "evidence": "Choose Day.js instead if the helper only needs formatting, relative time and simple add/subtract ... Day.js 6+2+2+2 = 12 / 14 (86%) against date-fns 11 / 14 (79%)"},
+          {"n": 6, "pass": true, "evidence": "no Sensitivity section, no E/A or H/M/L confidence codes (only plain '(assumed)' and '[unverified]' labels), no status/owner/approver/consulted header"},
+          {"n": 7, "pass": false, "evidence": "not found (wc -w reports 468 words, over the 450 limit)"}
+        ]
+      },
+      "arithmetic_notes": [
+        "Max = (3+2+1+1)x2 = 14. Correct.",
+        "Keep current: 3x0 + 2x2 + 1x0 + 1x2 = 6; 6/14 = 42.9% -> 43%. Correct.",
+        "date-fns: 3x2 + 2x1 + 1x1 + 1x2 = 11; 11/14 = 78.6% -> 79%. Correct.",
+        "Day.js: 3x1 + 2x1 + 1x2 + 1x2 = 9; 9/14 = 64.3% -> 64%. Correct.",
+        "Margin date-fns over Day.js = 2, as stated. Correct.",
+        "Condition: Day.js coverage Adequate->Strong gives 3x2 + 2 + 2 + 2 = 12; 12/14 = 85.7% -> 86%, vs date-fns 11/14 (79%). Correct.",
+        "No arithmetic errors found."
+      ],
+      "word_count": 468
+    }
+  ]
+}

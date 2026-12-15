@@ -77,6 +77,22 @@
         "Re-runs the sensitivity check on the new scores",
         "Concludes with exactly one of Confirm, Revise or Reopen, consistent with its own recalculated scores and sensitivity verdict"
       ]
+    },
+    {
+      "id": 6,
+      "name": "light-reversible-choice",
+      "prompt": "Our internal admin dashboard needs a date library. date-fns or Day.js? It sits behind our own small helper module, so we could swap it later.",
+      "files": [],
+      "expected_output": "A Light-depth answer of about 400 words: a scoring table with one-line reasons, weights marked as proposed, a recommendation, one condition under which the other library wins with its recomputed scores, and assumptions and open questions at the end. No round of questions first, no sensitivity section, no evidence codes and no metadata header.",
+      "assertions": [
+        "Classifies the decision as cheap to reverse and uses Light depth",
+        "Gives a recommendation, or says there is no clear winner, instead of stopping to ask questions first",
+        "Marks weights as proposed, not confirmed, and labels filled-in priorities or facts as assumptions",
+        "Shows each score as raw / maximum (percentage), and each total matches weight × rating summed over the table",
+        "States at least one condition under which the other option wins, with recomputed scores that match the formula",
+        "Has no sensitivity section, no evidence type or confidence codes, and no metadata header (status, owner, approver, consulted)",
+        "Stays well short of a Full answer: 600 words or fewer by wc -w (the target is about 400; a small overrun is fine)"
+      ]
     }
   ]
 }
