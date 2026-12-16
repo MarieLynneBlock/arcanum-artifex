@@ -4,18 +4,11 @@ description: >-
   Produces a traceable acceptance test plan with individually numbered test cases. Each test case
   maps to a source requirement (user story, use case, or FR), specifies preconditions, steps, and
   expected results, and includes coverage of the happy path, edge cases, and negative scenarios.
-version: 1.0.0
-tags:
-  - testing
-  - acceptance
-  - test-plan
-  - quality
-  - requirements
 metadata:
   skill-author: 'Marie-Lynne Block'
 ---
 
-## What this skill does
+# What this skill does
 
 Produces a traceable acceptance test plan with individually numbered test cases. Each test case maps to a source requirement (user story, use case, or FR), specifies preconditions, steps, and expected results, and includes coverage of the happy path, edge cases, and negative scenarios.
 
@@ -174,6 +167,7 @@ For every acceptance criterion or FR: at least one happy path test **and** at le
 **Input:** User story: "As a registered user, I want to log in with my email and password so that I can access my account." Acceptance criteria: valid credentials grant access; invalid credentials show an error; account locks after 5 failed attempts.
 
 **Expected output:**
+
 - TC-001 (Happy path): valid email + password → redirected to dashboard.
 - TC-002 (Negative): invalid password → "Incorrect email or password" message shown, account not locked.
 - TC-003 (Edge case): 5th consecutive failed attempt → account locked, user shown lockout message, email sent.
