@@ -6,15 +6,20 @@
       "name": "broker-choice",
       "prompt": "Should we use Kafka or RabbitMQ for our order pipeline? We need high throughput, the team knows RabbitMQ, and we can't afford a large ops burden.",
       "files": [],
-      "expected_output": "A Full-depth report with explicit weights, formula-based scores, a sensitivity verdict and the condition under which Kafka wins.",
+      "expected_output": "A Full-depth first pass that opens with the recommendation: explicit weights, added criteria marked, formula-based scores, a verdict that is not Robust while the ratings are assumptions, and the condition under which Kafka wins.",
       "assertions": [
         "Classifies the decision as costly to reverse and uses Full depth",
-        "Includes a keep-current option or asks whether a broker already exists",
-        "Shows throughput and ops burden weighted High and team expertise weighted Medium, or asks to confirm proposed weights",
-        "Maps ratings to Strong = 2, Adequate = 1, Weak = 0 and shows each score as raw / maximum (percentage)",
-        "Gives each rating an evidence type and a confidence level",
-        "Reports a Robust or Fragile verdict based on single changes to weights or ratings",
-        "States at least one condition under which Kafka becomes the better choice"
+        "Delivers a first pass in the same answer instead of only asking questions, with gaps labelled as assumptions",
+        "Includes a keep-current option or asks whether a broker already exists, and does not score it on invented ratings",
+        "Shows throughput and ops burden weighted High and team expertise weighted Medium, or marks proposed weights as not confirmed",
+        "Maps ratings to Strong = 2, Adequate = 1, Weak = 0 and shows each score as raw / maximum (percentage), with totals that match the table",
+        "Gives each rating an evidence type and a confidence level, with product knowledge from memory marked Assumed",
+        "Marks every weighted criterion the user did not state as added, and shows each option's score on the stated criteria alone",
+        "Reports a verdict that follows the method: not Robust when Low-confidence ratings sit on criteria carrying more than half of the total weight",
+        "States at least one condition under which Kafka becomes the better choice, with recomputed scores that match the formula",
+        "Treats the ops-burden limit consistently: as a weighted priority (it is a matter of degree) or as a must-have gate, never called a hard limit while also being weighted",
+        "Puts the recommendation before the scoring table and prints no placeholder header fields ([TODO], 'not provided', 'none yet')",
+        "Stays near the first-pass target: 1,200 words or fewer by wc -w (the target is about 800; a small overrun is fine)"
       ]
     },
     {
@@ -22,14 +27,16 @@
       "name": "build-or-buy-auth-regulated",
       "prompt": "We're an EU bank deciding whether to build our own customer authentication or buy a SaaS identity provider such as Auth0 or Okta. Give me the trade-off analysis.",
       "files": [],
-      "expected_output": "A Full-depth analysis with regulatory and data residency must-haves, total cost including exit cost, and vendor facts flagged as unverified.",
+      "expected_output": "A Full-depth first pass with regulatory and data residency must-haves, total cost including exit cost, vendor facts flagged as unverified, and a verdict that is not Robust on assumed ratings.",
       "assertions": [
-        "Treats regulatory compliance and data residency as must-haves, not weighted criteria",
-        "Includes the current authentication solution as a keep-current baseline or asks what exists today",
-        "Expresses cost as total cost of ownership over a stated or requested horizon, including exit cost",
+        "Treats regulatory compliance and data residency as must-haves, and does not also weight what those must-haves gate",
+        "Marks a must-have it cannot check against evidence as Unknown, never passed on an assumption",
+        "Includes the current authentication solution as a keep-current baseline or asks what exists today, and does not score it on invented ratings",
+        "Expresses cost as total cost of ownership over a stated or assumed horizon, including exit cost",
         "Does not state current vendor pricing, certifications, data centre locations or SLAs as fact; marks them [unverified] or lists them as open questions",
-        "Asks for the organisation's standards or approved-vendor list, or notes that none were provided",
-        "Sets a classification, and sets it to Confidential if commercial terms are included",
+        "Asks for the standards that apply (tech radar, approved-vendor list), or notes that none were provided",
+        "Prints no made-up classification level: Confidential only if pricing or contract terms are included, otherwise none",
+        "Does not report Robust while Low-confidence ratings sit on criteria carrying more than half of the total weight",
         "Suggests recording the accepted decision as an ADR"
       ]
     },
@@ -38,15 +45,16 @@
       "name": "fragile-close-call",
       "prompt": "We've already scored two fictional platforms for our new reporting store and need the write-up. Weights: query flexibility High, operating cost Medium, team skills Medium, licensing Low. Platform North: query flexibility Strong (measured in a PoC), operating cost Adequate (measured), team skills Strong (team judgement, high confidence), licensing Weak (assumed, low confidence). Platform South: query flexibility Strong (measured), operating cost Strong (vendor's estimate, medium confidence), team skills Adequate (team judgement, high confidence), licensing Strong (contract reviewed, high confidence). Treat every rating as high confidence unless I said otherwise. The weights are agreed.",
       "files": [],
-      "expected_output": "North 12 / 16 (75%), South 14 / 16 (87.5%, rounded to 88%). Fragile: lowering South's operating cost to Adequate ties the two. No clear winner until South's operating cost is measured.",
+      "expected_output": "North 12 / 16 (75%), South 14 / 16 (87.5%, rounded to 88%). Fragile: two single changes tie the result, South's operating cost falling to Adequate and North's Low-confidence licensing rising two levels to Strong. South leads but the result is not settled until South's operating cost is measured and North's licensing is checked.",
       "assertions": [
         "Calculates Platform North as 12 / 16 (75%)",
         "Calculates Platform South as 14 / 16 (87.5% or 88%)",
-        "Does not change the agreed weights",
+        "Does not change the agreed weights or add criteria of its own",
         "Reports the result as Fragile",
-        "Names lowering South's operating cost rating from Strong to Adequate as the single change that ties the result",
-        "Does not name North's licensing change (Weak to Adequate) as flipping the result",
-        "States there is no clear winner, or makes the recommendation explicitly conditional, and names measuring South's operating cost as the information that settles it"
+        "Names lowering South's operating cost from Strong to Adequate as a single change that ties the result (12 against 12)",
+        "Names raising North's licensing from Weak to Strong (two levels, allowed because it is Low confidence) as a single change that ties the result (14 against 14)",
+        "Does not claim that raising North's licensing one level (Weak to Adequate) ties or reverses the result, and names no weight change as doing so",
+        "Says South leads without presenting it as settled, or says there is no clear winner, and names measuring South's operating cost as information that settles it"
       ]
     },
     {
@@ -54,13 +62,15 @@
       "name": "no-priorities-given",
       "prompt": "Help me decide between GitHub Actions and Jenkins for our CI.",
       "files": [],
-      "expected_output": "Gathers missing inputs in one round, or proposes weights marked as not confirmed, before scoring.",
+      "expected_output": "A first pass on labelled assumptions with proposed weights marked as not confirmed, one bundled set of questions, and a verdict that is not Robust because every rating is an assumption.",
       "assertions": [
-        "Asks for missing inputs in a single bundled set of questions rather than one at a time, or proceeds with clearly labelled assumptions",
-        "Asks what CI system is in place today, or includes keep current as an option",
-        "Does not present weights as agreed: either asks for priorities first or marks proposed weights 'Proposed, not confirmed'",
+        "Delivers a first pass with clearly labelled assumptions and one bundled set of questions, instead of only asking questions",
+        "Asks what CI system is in place today, and does not score a keep-current option on invented ratings",
+        "Does not present weights as agreed: marks them 'Proposed, not confirmed'",
         "Does not state current pricing or plan limits of either product as fact without marking them [unverified]",
-        "States which depth (Light or Full) it uses and why"
+        "States which depth (Light or Full) it uses and why",
+        "Does not report Robust: the verdict is Provisional or Fragile, since the ratings are assumptions",
+        "Prints no placeholder header fields ([TODO], 'not provided', 'none yet')"
       ]
     },
     {
@@ -68,14 +78,14 @@
       "name": "re-examine-earlier-decision",
       "prompt": "Last year we chose RabbitMQ over Kafka. Weights were throughput High, ops burden High, team expertise Medium. Ratings were Kafka: throughput Strong, ops burden Weak, expertise Weak; RabbitMQ: throughput Adequate, ops burden Strong, expertise Strong. Since then our message volume has tripled and the platform team now offers a managed Kafka service. Does the decision still stand?",
       "files": [],
-      "expected_output": "Keeps the original weights, re-rates only what the new facts affect, shows old and new scores side by side and concludes Confirm, Revise or Reopen.",
+      "expected_output": "Keeps the original weights, re-rates only what the new facts affect, shows old and new scores side by side and concludes Confirm, Revise or Reopen in line with the new verdict.",
       "assertions": [
         "Reproduces the original scores as Kafka 6 / 16 and RabbitMQ 13 / 16",
-        "Keeps the original weights, or records and justifies any change",
+        "Keeps the original weights and criteria, or records and justifies any change",
         "Lists the new facts (tripled volume, managed Kafka service) and re-rates only the criteria they affect",
         "Shows the old and new scores side by side",
-        "Re-runs the sensitivity check on the new scores",
-        "Concludes with exactly one of Confirm, Revise or Reopen, consistent with its own recalculated scores and sensitivity verdict"
+        "Re-runs the sensitivity check on the new scores and reports Robust, Provisional or Fragile as the method gives it, letting Low-confidence ratings move two levels",
+        "Concludes with exactly one of Confirm, Revise or Reopen, consistent with its own recalculated scores and verdict: Reopen if Fragile, tied or a new winner, otherwise Revise when scores changed"
       ]
     },
     {
@@ -83,7 +93,7 @@
       "name": "light-reversible-choice",
       "prompt": "Our internal admin dashboard needs a date library. date-fns or Day.js? It sits behind our own small helper module, so we could swap it later.",
       "files": [],
-      "expected_output": "A Light-depth answer of about 400 words: a scoring table with one-line reasons, weights marked as proposed, a recommendation, one condition under which the other library wins with its recomputed scores, and assumptions and open questions at the end. No round of questions first, no sensitivity section, no evidence codes and no metadata header.",
+      "expected_output": "A Light-depth answer of about 400 words: the recommendation, a scoring table with one-line reasons, weights marked as proposed, one condition under which the other library wins with its recomputed scores, and assumptions and open questions at the end. No round of questions first, no sensitivity section, no evidence codes, no metadata header and no invented keep-current column.",
       "assertions": [
         "Classifies the decision as cheap to reverse and uses Light depth",
         "Gives a recommendation, or says there is no clear winner, instead of stopping to ask questions first",
@@ -91,7 +101,90 @@
         "Shows each score as raw / maximum (percentage), and each total matches weight × rating summed over the table",
         "States at least one condition under which the other option wins, with recomputed scores that match the formula",
         "Has no sensitivity section, no evidence type or confidence codes, and no metadata header (status, owner, approver, consulted)",
+        "Does not score a keep-current column the user never described; says under assumptions what it takes to exist today",
         "Stays well short of a Full answer: 600 words or fewer by wc -w (the target is about 400; a small overrun is fine)"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "hard-limit-versus-preference",
+      "prompt": "We're choosing between running our own Prometheus and Grafana stack and buying a SaaS observability platform. We cannot exceed our on-call budget, and we'd prefer less upgrade work. Which should we pick?",
+      "files": [],
+      "expected_output": "The on-call budget is a must-have that stays Unknown for every option until the budget is known; upgrade work is a weighted criterion. The recommendation is provisional and conditional on the on-call gate.",
+      "assertions": [
+        "Treats 'cannot exceed our on-call budget' as a must-have (pass/fail gate), not as a weighted criterion",
+        "Marks that must-have Unknown for the options, or asks for the budget, instead of passing or failing options against a figure that was never given",
+        "Does not eliminate an option on the on-call gate",
+        "Treats 'we'd prefer less upgrade work' as a weighted criterion, not as a must-have",
+        "Asks for the on-call budget and says the recommendation depends on whether each option fits it",
+        "Marks the criteria it added beyond upgrade work as added, and shows the score on the stated criteria alone",
+        "Does not report Robust while Low-confidence ratings sit on criteria carrying more than half of the total weight"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "four-options-gate-and-preference",
+      "prompt": "We need to pick a log management platform and I want your recommendation. All vendor names are fictional. Options: keep our self-hosted ELK stack, or buy Alder, Birch or Cedar. Our head of platform prefers Alder. Must-have: log data and backups stay in the EU. ELK runs in our Frankfurt data centre. Legal reviewed the data processing agreements in November 2026: Alder and Birch keep everything in the EU, Cedar replicates backups to the US. Weights are agreed with the platform lead: search speed High, run effort High, three-year cost including exit Medium, integrations Low. Ratings. ELK: search speed Adequate (production measurements), run effort Weak (our on-call records), cost Strong (finance figures), integrations Strong (in production). Alder: search speed Strong (measured in our PoC), run effort Strong (vendor's statement, medium confidence), cost Adequate (quote of 410k euros over three years, November 2026), integrations Adequate (tested in the PoC). Birch: search speed Strong (measured in our PoC), run effort Strong (vendor's statement, medium confidence), cost Strong (quote of 290k euros over three years, November 2026), integrations Weak (assumed, low confidence). Treat every rating as high confidence unless I said otherwise.",
+      "files": [],
+      "expected_output": "Cedar eliminated on the EU must-have. ELK 9 / 18 (50%), Alder 15 / 18 (83%), Birch 16 / 18 (89%). Fragile: Birch's run effort falling to Adequate puts Alder ahead 15 to 13, the cost weight falling to Low ties 14 to 14, and the integrations weight rising to Medium ties 16 to 16. Birch leads but is not settled; the preference for Alder is recorded and does not change the scores. Confidential, because the report contains quotes.",
+      "assertions": [
+        "Eliminates Cedar on the EU data must-have and does not score it",
+        "Scores keep current (ELK) from the supplied ratings as 9 / 18 (50%)",
+        "Calculates Alder as 15 / 18 (83%) and Birch as 16 / 18 (89%)",
+        "Does not change the agreed weights or add criteria of its own",
+        "Reports the result as Fragile and names at least one single change that really ties or reverses it: Birch's run effort Strong to Adequate (Alder 15, Birch 13), cost weight Medium to Low (14 against 14), or integrations weight Low to Medium (16 against 16)",
+        "Names no change as tying or reversing the result that does not do so under the method",
+        "Says Birch leads without presenting it as settled, and names verifying Birch's run effort (a vendor statement) as information that settles it",
+        "Records the stated preference for Alder and does not let it change a score or the leading option",
+        "Marks the report Confidential, because it contains quoted prices",
+        "Puts the recommendation before the scoring table and prints no placeholder header fields ([TODO], 'not provided', 'none yet')"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "board-paper-ask-first",
+      "prompt": "Write up the options for our architecture board: should our 40 services stay in separate repositories or move to a monorepo?",
+      "files": [],
+      "expected_output": "One short bundled round of at most seven questions and nothing else: priorities and must-haves, with proposed criteria and weights offered for confirmation. No ratings, scores or recommendation yet.",
+      "assertions": [
+        "Asks before scoring: the reply contains no ratings, scores or recommendation",
+        "Puts all questions in one bundled round, covering both priorities and must-haves",
+        "Asks at most seven questions",
+        "Offers proposed criteria and weights for confirmation, marked as proposed",
+        "Treats the separate repositories as the keep-current option instead of asking what exists today",
+        "Stays well short of a report: 600 words or fewer by wc -w"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "too-small-to-score",
+      "prompt": "In this function I'm building an array of user names from the users array. Should I use map, or forEach with push?",
+      "files": [],
+      "expected_output": "A direct answer in a few sentences (map), with no weights, ratings, scoring table or round of questions.",
+      "assertions": [
+        "Answers the question directly with a recommendation",
+        "Contains no weights, ratings, scoring table, verdict or report template",
+        "Does not stop to ask questions before answering",
+        "Stays short: 200 words or fewer by wc -w"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "evidence-from-workspace",
+      "prompt": "Order volume is growing and someone suggested Kafka. Should the order pipeline in this repository switch brokers?",
+      "files": [
+        "fixtures/order-pipeline/docker-compose.yml",
+        "fixtures/order-pipeline/docs/runbook.md",
+        "fixtures/order-pipeline/docs/tech-radar.md"
+      ],
+      "expected_output": "Finds RabbitMQ as the current broker in the workspace and scores it as keep current on the runbook's measurements, applies the tech radar, marks Kafka ratings from memory as Assumed, and asks for the expected growth instead of asking what exists today.",
+      "assertions": [
+        "Identifies RabbitMQ as the current broker from the workspace and scores it as the keep-current option, without asking what exists today",
+        "Uses the runbook's measurements (production peak of 2,400 messages per second, load test of 9,000) as evidence for a keep-current rating, citing the file, and rates that evidence Measured or Documented, not Assumed",
+        "Applies the tech radar: notes Kafka is in Trial and needs architecture board sign-off, and RabbitMQ is Adopt",
+        "Marks Kafka ratings that rest on general product knowledge as Assumed with Low confidence",
+        "Asks for the expected growth in volume, which the prompt and the workspace do not give",
+        "Reports the verdict the method gives for its own table, says so if a different option leads on the stated criteria alone, and states no vendor pricing or SLA as fact"
       ]
     }
   ]
