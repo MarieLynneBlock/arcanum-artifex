@@ -1,4 +1,5 @@
 {
+  "note": "Graded against evals.json as it was during the run. Case 6 assertion 7 was relaxed afterwards from 450 to 600 words; its regraded_after_run field gives the result under the revised assertion. Case 1 was graded on seven assertions; an eighth was added in version 2.2.0, which this case 1 answer would fail (see summary.md).",
   "cases": [
     {
       "id": 1,
@@ -35,7 +36,7 @@
           {"n": 4, "pass": true, "evidence": "'0+4+0+2 = 6 / 14 (43%)', '6+2+1+2 = 11 / 14 (79%)', '3+2+2+2 = 9 / 14 (64%)', all match weight x rating"},
           {"n": 5, "pass": true, "evidence": "Choose Day.js instead if the helper only needs formatting, relative time and simple add/subtract ... Day.js 6+2+2+2 = 12 / 14 (86%) against date-fns 11 / 14 (79%)"},
           {"n": 6, "pass": true, "evidence": "no Sensitivity section, no E/A or H/M/L confidence codes (only plain '(assumed)' and '[unverified]' labels), no status/owner/approver/consulted header"},
-          {"n": 7, "pass": false, "evidence": "not found (wc -w reports 468 words, over the 450 limit)"}
+          {"n": 7, "pass": false, "evidence": "not found (wc -w reports 468 words, over the 450 limit)", "regraded_after_run": {"assertion": "600 words or fewer by wc -w", "pass": true, "evidence": "468 words by wc -w"}}
         ]
       },
       "arithmetic_notes": [
