@@ -13,7 +13,7 @@ Results before 3.0.0 are not comparable with later ones: 3.0.0 changed the verdi
 
 | File | Purpose |
 | --- | --- |
-| [evals.json](evals.json) | Eleven task prompts with the behaviour a good answer must show (`assertions`). Run each prompt with the skill loaded and grade the answer against its assertions. Run them without the skill too, to see what it adds. |
+| [evals.json](evals.json) | Twelve task prompts with the behaviour a good answer must show (`assertions`). Run each prompt with the skill loaded and grade the answer against its assertions. Run them without the skill too, to see what it adds. |
 | [trigger-queries.json](trigger-queries.json) | Twenty-one short queries marked `should_trigger` true or false, for checking that the description loads the skill for decisions between options and not for single-option questions, ADRs, factual comparisons, code idioms or unrelated work. |
 | [fixtures/order-pipeline/](fixtures/order-pipeline/) | A three-file fictional workspace for case 11: a compose file, a runbook with load measurements and a tech radar. |
 
@@ -32,6 +32,7 @@ Results before 3.0.0 are not comparable with later ones: 3.0.0 changed the verdi
 | 9 | Board paper with nothing given | Ask first: one short round of at most seven questions with proposed weights, and no scores yet |
 | 10 | Code idiom | Too small to score: a direct answer with no table |
 | 11 | Broker switch, with a workspace | The current system and its measurements are found in the workspace and cited, the tech radar is applied, and only the missing fact is asked for |
+| 12 | Robust score, unchecked must-have | A leader whose scores are Robust but whose must-have is Unknown is recommended only on condition that it passes, with the fallback named; the verdict itself stays Robust |
 
 ## Running the cases
 
@@ -46,3 +47,5 @@ Results before 3.0.0 are not comparable with later ones: 3.0.0 changed the verdi
 **Case 3.** North 12 / 16, South 14 / 16, margin 2. Two single changes tie the result: South's operating cost (Medium confidence, weight 2) falling from Strong to Adequate, and North's licensing (Low confidence, weight 1) rising two levels from Weak to Strong. Raising North's licensing one level leaves a margin of 1. No single weight change closes it.
 
 **Case 8.** Cedar is eliminated on the EU must-have. ELK 9 / 18, Alder 15 / 18, Birch 16 / 18, margin 1. Three single changes tie or reverse the result: Birch's run effort (Medium confidence, weight 3) falling to Adequate puts Alder ahead 15 to 13; the cost weight falling from Medium to Low ties 14 to 14; the integrations weight rising from Low to Medium ties 16 to 16. ELK is 7 points behind the leader, beyond the reach of any single change.
+
+**Case 12.** Larch 12 / 12, Juniper 6 / 12, margin 6. No rating is Low confidence, so no single change moves the margin by more than 3: Robust. The EU must-have is Pass for Juniper and Unknown for Larch. The recommendation is Larch if it passes the must-have, Juniper if it fails.

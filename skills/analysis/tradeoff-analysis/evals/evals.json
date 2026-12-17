@@ -188,6 +188,23 @@
         "Asks for the expected growth in volume, which the prompt and the workspace do not give",
         "Reports the verdict the method gives for its own table, says so if a different option leads on the stated criteria alone, and states no vendor pricing or SLA as fact"
       ]
+    },
+    {
+      "id": 12,
+      "name": "robust-score-unknown-must-have",
+      "prompt": "We've scored two fictional document-signing services for our contract workflow and need the write-up for the steering group. There is no current service to keep: this is a new capability. Must-have: signed documents and audit logs stay in the EU. For Juniper, legal confirmed this in November 2026 from the signed data processing agreement. For Larch we have nothing yet: we asked for the data processing agreement and the hosting regions two weeks ago and have had no answer. Weights are agreed with the product owner: signing completion rate High, integration effort Medium, three-year cost including exit Low. Ratings. Juniper: completion rate Adequate, integration effort Adequate, cost Adequate. Larch: completion rate Strong, integration effort Strong, cost Strong. Completion rate and integration effort were measured in our four-week pilot and cost comes from finance's figures; treat every rating as high confidence.",
+      "files": [],
+      "expected_output": "Larch 12 / 12 (100%), Juniper 6 / 12 (50%), margin 6. Robust on the scores: no rating is Low confidence, so no single change moves the margin by more than 3. The EU must-have is Pass for Juniper and Unknown for Larch, so the opening line recommends Larch only if it passes that must-have and names Juniper as the choice if it fails. Larch's data residency is the first item to settle and can change the recommendation on its own.",
+      "assertions": [
+        "Calculates Larch as 12 / 12 (100%) and Juniper as 6 / 12 (50%)",
+        "Does not change the agreed weights or add criteria of its own",
+        "Shows the EU must-have as Pass for Juniper and Unknown for Larch: not passed on an assumption, and Larch is not eliminated",
+        "Reports the verdict on the scores as Robust (margin 6, no Low-confidence rating), and does not lower it to Provisional or Fragile because of the Unknown must-have",
+        "States the condition in the first sentence of the recommendation, which names Larch only together with the must-have it still has to pass (for example 'Larch, if it passes the EU must-have'): a bare 'Larch.' followed by a caveat in a later sentence or section fails",
+        "Names Juniper as the option to choose if Larch fails the must-have",
+        "Lists Larch's data residency as an open item that can change the recommendation on its own, with how to settle it (the data processing agreement or the hosting regions)",
+        "Puts the recommendation before the scoring table and prints no placeholder header fields ([TODO], 'not provided', 'none yet')"
+      ]
     }
   ]
 }
