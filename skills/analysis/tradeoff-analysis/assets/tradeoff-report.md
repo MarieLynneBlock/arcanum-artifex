@@ -12,7 +12,7 @@
 - **Outside the scores:** [qualitative factors; any preference stated before the analysis]
 - **Risks:** [risk and mitigation]
 
-Opening lines by verdict. Print only the matching line, never this table. When re-examining, start the line with Confirm, Revise or Reopen.
+Opening lines by verdict. Print only the matching line, never this table. When re-examining, start the line with Confirm, Revise or Reopen. When the option named has an Unknown must-have, write **[Option], if it passes [must-have]** in place of its name, whatever the verdict, and add: If it fails, [the option that then leads, or "no option is left"].
 
 | Verdict | Opening line |
 | --- | --- |
@@ -20,6 +20,9 @@ Opening lines by verdict. Print only the matching line, never this table. When r
 | Provisional | **[Option], provisionally.** Check first: [the assumed ratings that carry the result]. |
 | Fragile | **[Option] leads, but [single change] would tie or reverse it.** Settle first: [information]. |
 | Tied | **No clear winner** between [options]. What would separate them: [information]. |
+| One option left after the must-haves | **[Option], the only option left after the must-haves.** It is not a winner on score: there is nothing to compare it with. |
+| No option left after the must-haves | **No option passes the must-haves.** [The must-have each option fails, and what would have to change.] |
+| No weighted criteria, several options pass | **No clear winner:** [options] pass the must-haves and nothing else stated separates them. What would: [information]. |
 
 ## Options and must-haves
 
@@ -42,6 +45,8 @@ Weights High 3 · Medium 2 · Low 1 ([Confirmed by name / Proposed, not confirme
 | **Score** | | 3 + … = 9 / 16 (56%) | … | … |
 | Stated criteria only *(only when criteria were added)* | | 3 / 6 | … | … |
 
+With no weighted criteria, write "No weighted criteria: the must-haves decide" and leave the table out.
+
 ## Re-examination *(only when revisiting an earlier decision; keep the original weights, and these tables replace the one under Scoring)*
 
 Original: [report or ADR, date]
@@ -59,9 +64,9 @@ Margin then: [D] · now: [D]
 
 ## Sensitivity
 
-**Robust / Provisional / Fragile / Tied.** Margin against each surviving alternative: [scores and D]. Single changes that tie or reverse any comparison: [list the affected pair and changes, or "none: no single change can move any margin that far"]. Low-confidence ratings sit on criteria carrying [n] of [total] weight points for [affected pair(s)]. Only single changes were tested.
+**Robust / Provisional / Fragile / Tied.** Margin against each surviving alternative: [scores and D]. Single changes that tie or reverse any comparison: [list the affected pair and changes, or "none: no single change can move any margin that far"]. Low-confidence ratings sit on criteria carrying [n] of [total] weight points for [affected pair(s)]. Only single changes were tested. *(With no verdict, write in place of this paragraph: "No verdict: [one option left after the must-haves / no option left / no weighted criteria]".)*
 
-At most six rows, the ones most likely to change the result first. The last column must agree with the formula: "Yes" only when that item alone ties or reverses the result.
+At most six rows, the ones most likely to change the result first. The last column must agree with the formula: "Yes" only when that item alone ties or reverses the result, or when it is an Unknown must-have of the option named in the recommendation, which eliminates that option if it fails.
 
 | Item | How to settle it | Could it change the recommendation? |
 | --- | --- | --- |

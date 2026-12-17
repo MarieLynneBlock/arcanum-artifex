@@ -40,6 +40,8 @@ percent = score ÷ maximum × 100        rounded to a whole number
 
 Report the raw score, the maximum and the percentage, for example `13 / 16 (81%)`. Rank options by raw score. If the top scores are equal, there is no leader: report a tie.
 
+**No weighted criteria.** When the must-haves decide everything and no weighted criterion is left, there is nothing to score: the maximum would be zero. Report the must-have outcomes without scores or percentages.
+
 **Stated criteria only.** When the analyst added criteria to the ones the user stated, also report each option's score on the user's stated criteria alone, for example `stated only: 9 / 12`. If a different option leads there, the added criteria decide the result: the report says so and asks the user to confirm them. This does not change the verdict.
 
 ## Sensitivity check
@@ -68,6 +70,10 @@ Take the first that applies.
 4. **Robust:** none of the above for any surviving alternative.
 
 Only single changes are tested; two together can still flip a Robust result.
+
+**No verdict.** The verdict compares scores, so it needs weighted criteria and at least two surviving options. With no weighted criteria, or with one option or none left after the must-haves, report no verdict and say which of these applies. A single surviving option is the only eligible one, not a Robust winner.
+
+**Scores, not must-haves.** The verdict says how firm the scores are and nothing about eligibility. An option with an Unknown must-have can lead with any verdict, Robust included, and is still not eligible until that must-have passes. Keep the verdict as the scores give it; the report makes the recommendation conditional on the must-have.
 
 ## Worked example
 

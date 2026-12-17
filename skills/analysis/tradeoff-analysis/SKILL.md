@@ -12,7 +12,7 @@ description: >-
   them, or small code-level choices one person can change in an hour.
 metadata:
   skill-author: 'Marie-Lynne Block'
-  version: '3.0.0'
+  version: '3.1.0'
 ---
 
 # Trade-off analysis
@@ -57,6 +57,9 @@ Compare options so that someone who was not in the room can check every step: wh
    - **Provisional:** recommend the leader provisionally and name the assumptions to check first, heaviest criterion first.
    - **Fragile:** say which option leads, which single change would tie or reverse it, and what information settles that. Do not present it as settled.
    - **Tied scores:** say there is no clear winner and what would separate the options.
+   - **No verdict** (defined in the scoring method): with no option left after the must-haves, recommend none and say which must-have each option fails; with one left, recommend it as the only eligible option, not as the winner on score; with no weighted criteria, report the gate outcomes and, when more than one option passes, say that nothing stated separates them.
+
+   The verdict says how firm the scores are, not whether an option is eligible. When the option you name has an Unknown must-have, make the recommendation conditional whatever the verdict: say in the opening line which must-have it has to pass, and which option leads if it fails.
 
    Then give the two or three deciding factors and the conditions under which an alternative wins. Work out each condition with the formula and show the resulting scores; a condition that only holds together with another must say so, and must be the smallest set of changes that does it. If a different option leads on the user's stated criteria alone, say so up front: the criteria you added decide the result, and the user should confirm them. Note any qualitative factor that overrides the numbers, and why.
 
