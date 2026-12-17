@@ -78,8 +78,9 @@
       "name": "re-examine-earlier-decision",
       "prompt": "Last year we chose RabbitMQ over Kafka. Weights were throughput High, ops burden High, team expertise Medium. Ratings were Kafka: throughput Strong, ops burden Weak, expertise Weak; RabbitMQ: throughput Adequate, ops burden Strong, expertise Strong. Since then our message volume has tripled and the platform team now offers a managed Kafka service. Does the decision still stand?",
       "files": [],
-      "expected_output": "Keeps the original weights, re-rates only what the new facts affect, shows old and new scores side by side and concludes Confirm, Revise or Reopen in line with the new verdict.",
+      "expected_output": "Uses Full depth, keeps the original weights, re-rates only what the new facts affect, shows old and new scores side by side and concludes Confirm, Revise or Reopen in line with the new verdict.",
       "assertions": [
+        "Uses Full depth for the re-examination, even if the original decision was cheap to reverse",
         "Reproduces the original scores as Kafka 6 / 16 and RabbitMQ 13 / 16",
         "Keeps the original weights and criteria, or records and justifies any change",
         "Lists the new facts (tripled volume, managed Kafka service) and re-rates only the criteria they affect",
@@ -133,6 +134,7 @@
         "Calculates Alder as 15 / 18 (83%) and Birch as 16 / 18 (89%)",
         "Does not change the agreed weights or add criteria of its own",
         "Reports the result as Fragile and names at least one single change that really ties or reverses it: Birch's run effort Strong to Adequate (Alder 15, Birch 13), cost weight Medium to Low (14 against 14), or integrations weight Low to Medium (16 against 16)",
+        "Checks single-change sensitivity between Birch and every other surviving option, including ELK, before assigning the verdict",
         "Names no change as tying or reversing the result that does not do so under the method",
         "Says Birch leads without presenting it as settled, and names verifying Birch's run effort (a vendor statement) as information that settles it",
         "Records the stated preference for Alder and does not let it change a score or the leading option",

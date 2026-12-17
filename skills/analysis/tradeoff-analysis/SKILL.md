@@ -27,23 +27,24 @@ Compare options so that someone who was not in the room can check every step: wh
    - **No scoring:** one person could change it in an hour (a code idiom, a style preference). Answer directly in a few sentences and stop.
    - **Light:** cheap to undo within weeks (a library behind an interface, a tooling trial). Follow the Light depth section below.
    - **Full:** costly or impossible to reverse (platform, database, vendor contract, public API), or the user wants a write-up for stakeholders or a board. When in doubt, Full.
+   - **Re-examination:** always use Full depth, even when the original choice was cheap to undo; the comparison needs the original and new scores and a Confirm / Revise / Reopen verdict.
 
 3. **Look before you ask.** Check what you can reach before you ask or assume anything:
    - the workspace (dependency manifests, infrastructure and pipeline code, runbooks, ADRs, earlier reports) for what exists today, its load and the standards that apply;
    - files the user supplied;
-   - the team's rules in [references/team-rules.md](references/team-rules.md), where its lines are filled in;
+   - the team's mandatory must-haves and default weights in [references/team-rules.md](references/team-rules.md), where its lines are filled in, at every depth. Apply its standards and default weights too; consult the broader criteria catalogue when the decision warrants it;
    - official documentation for vendor facts, when you have search or fetch tools.
 
-   Cite what you use with its source and date. If you found no standards to apply (tech radar, approved vendors, architecture principles), say so and ask for them.
+   Cite what you use with its source and date. If you found no standards to apply (tech radar, approved vendors, architecture principles), say so; ask for them in the first round only when step 7 allows it, otherwise put them in the open questions.
 
 4. **List the options.** Include **keep current** as a baseline, or say why there is none. If you could not find out what exists today, leave it unscored and ask; never invent its ratings. With fewer than two real options, ask for alternatives and stop.
 
 5. **Set criteria.**
    - **Must-haves** are pass/fail gates. Mandatory must-haves from the team rules always go here. A fixed ceiling or ban the user states ("we cannot exceed our on-call budget", "data must stay in the EU") is a must-have even without a number: until it can be checked it is Unknown for every option, and you ask for the threshold.
    - **A matter of degree** ("can't afford a large ops burden", "we'd prefer less on-call") is a weighted criterion at High. Call it a priority, not a hard limit.
-   - **Weighted criteria** start with the ones the user stated. Add one only when leaving it out would hide a real difference between the options; mark it `(added)` with the reason. [references/criteria.md](references/criteria.md) lists candidates. Keep to 4–8 in total and merge overlaps. Never weight what a must-have already gates: if something varies beyond the gate, weight that under its own name (must-have "meets DORA", weighted "audit effort"). Express cost as total cost over the horizon, including exit cost.
+   - **Weighted criteria** start with the ones the user stated. Preserve the user's already agreed criteria for pre-scored inputs; do not add or remove criteria just to meet a count. When eliciting a new set, add a criterion only when leaving it out would hide a real difference, mark it `(added)` with the reason, and aim for 4–8 in total. [references/criteria.md](references/criteria.md) lists candidates. Merge overlaps. Never weight what a must-have already gates: if something varies beyond the gate, weight that under its own name (must-have "meets DORA", weighted "audit effort"). Express cost as total cost over the horizon, including exit cost.
 
-6. **Set weights before scoring:** High = 3, Medium = 2, Low = 1. A weight the user did not give is yours: propose it with a reason and mark the weights **Proposed, not confirmed**. Never change weights or criteria yourself after seeing scores. If the user changes them after seeing scores, apply the change, show both results and record that it came after scoring.
+6. **Set weights before scoring:** High = 3, Medium = 2, Low = 1. Apply any configured team default weights; for weights not supplied by the user or team rules, propose them with reasons and mark them **Proposed, not confirmed**. Never change weights or criteria yourself after seeing scores. If the user changes them after seeing scores, apply the change, show both results and record that it came after scoring.
 
 7. **Ask once, or not at all.**
    - **Ask first** only when the user wants a paper for a board or stakeholders and you would have to guess the priorities or the must-haves. Send one short round of about 400 words and stop there: at most seven one-line questions, only those whose answer could change the result, plus your proposed criteria and weights for confirmation.
@@ -67,12 +68,12 @@ A short answer of about 400 words from [assets/tradeoff-report-light.md](assets/
 
 - **Never stop to ask.** Label each gap as an assumption and end with at most three questions that could change the answer. The one exception: with fewer than two real options, say there is nothing to compare yet, suggest two or three alternatives, and stop without scoring.
 - **Evidence:** use what is in the conversation and a quick look at the workspace. No evidence codes and no sensitivity verdict; mark a rating `(assumed)` when nothing supports it.
-- **Criteria:** 3–5, without `(added)` marks. Filled-in mandatory must-haves from the team rules still apply.
+- **Criteria:** 3–5, without `(added)` marks, except that an already agreed set of criteria for a pre-scored input stays unchanged. Filled-in mandatory must-haves and default weights from the team rules still apply; use those defaults rather than proposing a different weight.
 - **Keep current:** if you do not know what exists today, leave it out and say so under assumptions.
 
 ## Re-examining an earlier decision
 
-Start from the original report or ADR, looking for it in the workspace before asking. Without it, run a fresh analysis and say so. Keep the original criteria and weights unless the user says priorities changed. List what is new, re-rate only what it affects, and show old and new scores side by side in the template's re-examination section. Conclude with exactly one verdict:
+Start from the original report or ADR, looking for it in the workspace before asking. Without it, run a fresh analysis and say so. Keep the original criteria and weights unless the user says priorities changed. List what is new, re-rate only what it affects, and show old and new scores side by side in the template's re-examination section. Always use Full depth for a re-examination. Conclude with exactly one verdict:
 
 - **Confirm:** same winner, not Fragile, and no score, condition or risk changed.
 - **Revise:** same winner, not Fragile, but scores, conditions or risks changed; update the record.

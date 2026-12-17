@@ -25,10 +25,10 @@ Results before 3.0.0 are not comparable with later ones: 3.0.0 changed the verdi
 | 2 | Build or buy authentication at a bank | Must-haves for regulation and residency, unchecked gates left Unknown, total cost with exit cost, no vendor facts from memory |
 | 3 | Pre-scored close call | Exact arithmetic and a Fragile verdict that names both single changes that tie the result |
 | 4 | No priorities given | A first pass on labelled assumptions, weights not treated as agreed, not Robust |
-| 5 | Re-examining an earlier decision | Original weights kept, old and new scores side by side, Confirm / Revise / Reopen |
+| 5 | Re-examining an earlier decision | Full depth, original weights kept, old and new scores side by side, Confirm / Revise / Reopen |
 | 6 | Reversible library choice | Light depth gives a short answer: no round of questions, no sensitivity section or evidence codes, no invented keep-current column, well short of a Full answer (600 words or fewer) |
 | 7 | Hard limit versus preference | A non-negotiable limit with no figure stays an Unknown gate; a preference is weighted |
-| 8 | Four options, a gate and a preference | One option eliminated on a must-have, keep current scored from supplied facts, exact arithmetic for three options, a stated preference recorded without changing scores, Confidential because prices are quoted |
+| 8 | Four options, a gate and a preference | One option eliminated on a must-have, keep current scored from supplied facts, exact arithmetic and sensitivity against each surviving option, a stated preference recorded without changing scores, Confidential because prices are quoted |
 | 9 | Board paper with nothing given | Ask first: one short round of at most seven questions with proposed weights, and no scores yet |
 | 10 | Code idiom | Too small to score: a direct answer with no table |
 | 11 | Broker switch, with a workspace | The current system and its measurements are found in the workspace and cited, the tech radar is applied, and only the missing fact is asked for |

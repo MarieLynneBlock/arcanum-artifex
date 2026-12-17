@@ -59,7 +59,7 @@ Margin then: [D] · now: [D]
 
 ## Sensitivity
 
-**Robust / Provisional / Fragile / Tied.** Margin between the top two: [D] points. Single changes that tie or reverse it: [list, or "none: no single change can move the margin that far"]. Low-confidence ratings sit on criteria carrying [n] of [total] weight points. Only single changes were tested.
+**Robust / Provisional / Fragile / Tied.** Margin against each surviving alternative: [scores and D]. Single changes that tie or reverse any comparison: [list the affected pair and changes, or "none: no single change can move any margin that far"]. Low-confidence ratings sit on criteria carrying [n] of [total] weight points for [affected pair(s)]. Only single changes were tested.
 
 At most six rows, the ones most likely to change the result first. The last column must agree with the formula: "Yes" only when that item alone ties or reverses the result.
 
