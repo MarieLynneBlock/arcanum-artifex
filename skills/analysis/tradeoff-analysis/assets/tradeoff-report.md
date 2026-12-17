@@ -17,7 +17,7 @@ Opening lines by verdict. Print only the matching line, never this table. When r
 | Verdict | Opening line |
 | --- | --- |
 | Robust | **[Option].** |
-| Provisional | **[Option], provisionally.** Check first: [the assumed ratings that carry the result]. |
+| Provisional | **[Option], provisionally.** Check first: [the Low-confidence ratings that carry the result]. |
 | Fragile | **[Option] leads, but [single change] would tie or reverse it.** Settle first: [information]. |
 | Tied | **No clear winner** between [options]. What would separate them: [information]. |
 | One option left after the must-haves | **[Option], the only option left after the must-haves.** It is not a winner on score: there is nothing to compare it with. |
@@ -47,13 +47,14 @@ Weights High 3 · Medium 2 · Low 1 ([Confirmed by name / Proposed, not confirme
 
 With no weighted criteria, write "No weighted criteria: the must-haves decide" and leave the table out.
 
-## Re-examination *(only when revisiting an earlier decision; keep the original weights, and these tables replace the one under Scoring)*
+## Re-examination *(only when revisiting an earlier decision; these tables replace the one under Scoring)*
 
 Original: [report or ADR, date]
 
 | What changed | Criteria affected |
 | --- | --- |
 | [new fact] | [criteria re-rated, or none] |
+| [changed priority, and who changed it] *(only when the user says priorities changed)* | [criteria re-weighted] |
 
 | Criterion | Weight | Option A then | Option A now | Option B then | Option B now |
 | --- | --- | --- | --- | --- | --- |
@@ -61,6 +62,8 @@ Original: [report or ADR, date]
 | **Score** | | 13 / 16 (81%) | … | … | … |
 
 Margin then: [D] · now: [D]
+
+Keep the original weights unless the user says priorities changed. When they did, replace the Weight column with **Weight then** and **Weight now**, score each "now" column on the new weights, and add to the margin line: new ratings on the old weights: [D]. That figure shows how much of the change comes from evidence and how much from priorities.
 
 ## Sensitivity
 

@@ -54,7 +54,7 @@ Compare options so that someone who was not in the room can check every step: wh
 
 9. **Recommend, by verdict.**
    - **Robust:** recommend the leader.
-   - **Provisional:** recommend the leader provisionally and name the assumptions to check first, heaviest criterion first.
+   - **Provisional:** recommend the leader provisionally and name the Low-confidence ratings to check first, heaviest criterion first.
    - **Fragile:** say which option leads, which single change would tie or reverse it, and what information settles that. Do not present it as settled.
    - **Tied scores:** say there is no clear winner and what would separate the options.
    - **No verdict** (defined in the scoring method): with no option left after the must-haves, recommend none and say which must-have each option fails; with one left, recommend it as the only eligible option, not as the winner on score; with no weighted criteria, report the gate outcomes and, when more than one option passes, say that nothing stated separates them.
@@ -76,7 +76,7 @@ A short answer of about 400 words from [assets/tradeoff-report-light.md](assets/
 
 ## Re-examining an earlier decision
 
-Start from the original report or ADR, looking for it in the workspace before asking. Without it, run a fresh analysis and say so. Keep the original criteria and weights unless the user says priorities changed. List what is new, re-rate only what it affects, and show old and new scores side by side in the template's re-examination section. Always use Full depth for a re-examination. Conclude with exactly one verdict:
+Start from the original report or ADR, looking for it in the workspace before asking. Without it, run a fresh analysis and say so. Keep the original criteria and weights unless the user says priorities changed; then show the old and new weights, and the new ratings scored on the old weights, so that a change of priorities can be told apart from a change of evidence. List what is new, re-rate only what it affects, and show old and new scores side by side in the template's re-examination section. Always use Full depth for a re-examination. Conclude with exactly one verdict:
 
 - **Confirm:** same winner, not Fragile, and no score, condition or risk changed.
 - **Revise:** same winner, not Fragile, but scores, conditions or risks changed; update the record.
