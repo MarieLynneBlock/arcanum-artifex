@@ -22,7 +22,8 @@ Opening lines by verdict. Print only the matching line, never this table. When r
 | Tied | **No clear winner** between [options]. What would separate them: [information]. |
 | One option left after the must-haves | **[Option], the only option left after the must-haves.** It is not a winner on score: there is nothing to compare it with. |
 | No option left after the must-haves | **No option passes the must-haves.** [The must-have each option fails, and what would have to change.] |
-| No weighted criteria, several options pass | **No clear winner:** [options] pass the must-haves and nothing else stated separates them. What would: [information]. |
+| No weighted criteria, at least one option passes every must-have | **[Option or options] on the must-haves alone.** [Options with a must-have still Unknown, and what to check.] [When several pass: nothing else stated separates them. What would: [information].] |
+| No weighted criteria, no option passes every must-have yet | **No recommendation yet:** every option left has an unchecked must-have. Check first: [the must-haves, by option]. |
 
 ## Options and must-haves
 

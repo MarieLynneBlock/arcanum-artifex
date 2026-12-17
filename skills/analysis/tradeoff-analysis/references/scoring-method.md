@@ -71,9 +71,9 @@ Take the first that applies.
 
 Only single changes are tested; two together can still flip a Robust result.
 
-**No verdict.** The verdict compares scores, so it needs weighted criteria and at least two surviving options. With no weighted criteria, or with one option or none left after the must-haves, report no verdict and say which of these applies. A single surviving option is the only eligible one, not a Robust winner.
+**No verdict.** The verdict compares scores, so it needs weighted criteria and at least two surviving options. With no weighted criteria, or with one option or none left after the must-haves, report no verdict and say which of these applies. A single surviving option is the only one left, not a Robust winner.
 
-**Scores, not must-haves.** The verdict says how firm the scores are and nothing about eligibility. An option with an Unknown must-have can lead with any verdict, Robust included, and is still not eligible until that must-have passes. Keep the verdict as the scores give it; the report makes the recommendation conditional on the must-have.
+**Scores, not must-haves.** The verdict says how firm the scores are and nothing about eligibility. An option survives when it fails no must-have; it is eligible only when it passes all of them. An option with an Unknown must-have can lead with any verdict, Robust included, and is still not eligible until that must-have passes. Keep the verdict as the scores give it; the report makes the recommendation conditional on the must-have.
 
 ## Worked example
 

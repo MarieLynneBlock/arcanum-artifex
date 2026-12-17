@@ -57,9 +57,12 @@ Compare options so that someone who was not in the room can check every step: wh
    - **Provisional:** recommend the leader provisionally and name the Low-confidence ratings to check first, heaviest criterion first.
    - **Fragile:** say which option leads, which single change would tie or reverse it, and what information settles that. Do not present it as settled.
    - **Tied scores:** say there is no clear winner and what would separate the options.
-   - **No verdict** (defined in the scoring method): with no option left after the must-haves, recommend none and say which must-have each option fails; with one left, recommend it as the only eligible option, not as the winner on score; with no weighted criteria, report the gate outcomes and, when more than one option passes, say that nothing stated separates them.
+   - **No verdict** (defined in the scoring method):
+     - no option left after the must-haves: recommend none and say which must-have each option fails;
+     - one option left: recommend it as the only option left, not as the winner on score;
+     - no weighted criteria: report each option's must-have outcomes as Pass or Unknown and recommend only an option that passes them all. If several do, say that nothing stated separates them; if none does yet, recommend none and say which checks are outstanding.
 
-   The verdict says how firm the scores are, not whether an option is eligible. When the option you name has an Unknown must-have, make the recommendation conditional whatever the verdict: say in the opening line which must-have it has to pass, and which option leads if it fails.
+   The verdict says how firm the scores are, not whether an option is eligible: an option left after the must-haves is eligible only once it passes them all. When the option you name has an Unknown must-have, make the recommendation conditional whatever the verdict: say in the opening line which must-have it has to pass, and which option leads if it fails.
 
    Then give the two or three deciding factors and the conditions under which an alternative wins. Work out each condition with the formula and show the resulting scores; a condition that only holds together with another must say so, and must be the smallest set of changes that does it. If a different option leads on the user's stated criteria alone, say so up front: the criteria you added decide the result, and the user should confirm them. Note any qualitative factor that overrides the numbers, and why.
 
@@ -79,8 +82,8 @@ A short answer of about 400 words from [assets/tradeoff-report-light.md](assets/
 Start from the original report or ADR, looking for it in the workspace before asking. Without it, run a fresh analysis and say so. Keep the original criteria and weights unless the user says priorities changed; then show the old and new weights, and the new ratings scored on the old weights, so that a change of priorities can be told apart from a change of evidence. List what is new, re-rate only what it affects, and show old and new scores side by side in the template's re-examination section. Always use Full depth for a re-examination. Conclude with exactly one verdict:
 
 - **Confirm:** same winner, not Fragile, and no score, condition or risk changed.
-- **Revise:** same winner, not Fragile, but scores, conditions or risks changed; update the record.
-- **Reopen:** a different winner, a tie, or the result is now Fragile.
+- **Revise:** same winner, not Fragile, but scores, conditions or risks changed, including a must-have that is now Unknown for the winner; update the record.
+- **Reopen:** a different winner, a tie, the result is now Fragile, or the earlier winner now fails a must-have, including when no option is left.
 
 ## Rules
 
