@@ -32,7 +32,7 @@ Compare options so that someone who was not in the room can check every step: wh
 3. **Look before you ask.** Check what you can reach before you ask or assume anything:
    - the workspace (dependency manifests, infrastructure and pipeline code, runbooks, ADRs, earlier reports) for what exists today, its load and the standards that apply;
    - files the user supplied;
-   - the team's mandatory must-haves and default weights in [references/team-rules.md](references/team-rules.md), where its lines are filled in, at every depth. Apply its standards and default weights too; consult the broader criteria catalogue when the decision warrants it;
+   - the team's mandatory must-haves and default weights in [references/team-rules.md](references/team-rules.md), where its lines are filled in, at Light and Full depth. Apply its standards and default weights too; consult the broader criteria catalogue when the decision warrants it;
    - official documentation for vendor facts, when you have search or fetch tools.
 
    Cite what you use with its source and date. If you found no standards to apply (tech radar, approved vendors, architecture principles), say so; ask for them in the first round only when step 7 allows it, otherwise put them in the open questions.
