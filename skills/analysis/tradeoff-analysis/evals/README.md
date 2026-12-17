@@ -8,6 +8,7 @@ Test prompts for checking the skill after any edit. Re-run after any substantial
 | [2026-12-15](results/2026-12-15/summary.md) | 2.1.0 | 1 and 6 | 13/14 as graded, 14/14 after case 6's length limit was relaxed |
 | [2026-12-15-v2.2.0](results/2026-12-15-v2.2.0/summary.md) | 2.2.0 | 1, 5, 6 and 7 | 26/26 |
 | [2026-12-16](results/2026-12-16/summary.md) | 3.0.0 | 1–11 | 121/125 on the first draft; 55/58 and then 27/27 on the cases re-run after fixes. The final skill has not had one clean pass over all cases |
+| [2026-12-17](results/2026-12-17/summary.md) | 3.1.0 | 5, 6, 7 and 12 | 30/30. Case 12 on the committed 3.0.0 text: 7/8, failing only the conditional opening line |
 
 Results before 3.0.0 are not comparable with later ones: 3.0.0 changed the verdicts, the report layout and most assertions.
 
