@@ -40,11 +40,13 @@ percent = score ÷ maximum × 100        rounded to a whole number
 
 Report the raw score, the maximum and the percentage, for example `13 / 16 (81%)`. Rank options by raw score. If the top scores are equal, there is no leader: report a tie.
 
+**No weighted criteria.** When the must-haves decide everything and no weighted criterion is left, there is nothing to score: the maximum would be zero. Report the must-have outcomes without scores or percentages.
+
 **Stated criteria only.** When the analyst added criteria to the ones the user stated, also report each option's score on the user's stated criteria alone, for example `stated only: 9 / 12`. If a different option leads there, the added criteria decide the result: the report says so and asks the user to confirm them. This does not change the verdict.
 
 ## Sensitivity check
 
-Compare the leader A with the runner-up B, and separately with any other option within 6 points of A. Let the margin be `D = score(A) − score(B)`.
+Compare the leader A with every other surviving option B, one at a time. For each comparison, let the margin be `D = score(A) − score(B)`.
 
 A **single change** is one of:
 
@@ -56,18 +58,22 @@ A **single change** is one of:
 
    Lowering A's rating or raising B's reduces D. Strong cannot go higher and Weak cannot go lower.
 
-**Shortcut.** No single change can move D by more than 6 (a Low-confidence rating on a High-weight criterion moving two levels). With `D ≥ 7`, say that no single change can tie or reverse the result and skip the list. If neither option has a Low-confidence rating, the limit is 3, so `D ≥ 4` is enough.
+**Shortcut.** For each comparison, no single change can move D by more than 6 (a Low-confidence rating on a High-weight criterion moving two levels). With `D ≥ 7`, say that no single change can tie or reverse that comparison and skip its list. If neither option in that comparison has a Low-confidence rating, the limit is 3, so `D ≥ 4` is enough.
 
 ## Verdict
 
 Take the first that applies.
 
 1. **Tied:** the top scores are equal, so there is no leader. Name what would separate the options.
-2. **Fragile:** a single change makes D zero or negative. List each such change.
-3. **Provisional:** not Fragile, but Low-confidence ratings of A or B sit on criteria that carry more than half of the total weight. Name those ratings; they are what to verify.
-4. **Robust:** none of the above.
+2. **Fragile:** a single change makes D zero or negative for any comparison between the leader and another surviving option. List each such change and name the affected pair.
+3. **Provisional:** not Fragile, but, for at least one such pair, Low-confidence ratings of either option sit on criteria that carry more than half of the total weight. Name the ratings and affected pair; those are what to verify.
+4. **Robust:** none of the above for any surviving alternative.
 
 Only single changes are tested; two together can still flip a Robust result.
+
+**No verdict.** The verdict compares scores, so it needs weighted criteria and at least two surviving options. With no weighted criteria, or with one option or none left after the must-haves, report no verdict and say which of these applies. A single surviving option is the only one left, not a Robust winner.
+
+**Scores, not must-haves.** The verdict says how firm the scores are and nothing about eligibility. An option survives when it fails no must-have; it is eligible only when it passes all of them. An option with an Unknown must-have can lead with any verdict, Robust included, and is still not eligible until that must-have passes. Keep the verdict as the scores give it; the report makes the recommendation conditional on the must-have.
 
 ## Worked example
 
