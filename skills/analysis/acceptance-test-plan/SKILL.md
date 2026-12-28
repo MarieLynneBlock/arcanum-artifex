@@ -6,6 +6,7 @@ description: >-
   expected results, and includes coverage of the happy path, edge cases, and negative scenarios.
 metadata:
   skill-author: 'Marie-Lynne Block'
+  version: '1.0.0'
 ---
 
 # What this skill does
