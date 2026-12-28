@@ -6,6 +6,7 @@ This is a documentation-first lab for GitHub Copilot resources: verified templat
 
 ## Working Mode
 
+- This book has its own git repository and GitHub remote. Commit and push from this folder only, and never add it to the parent `bibliotheca` repository.
 - Prefer updating existing markdown and JSON content over creating new structures.
 - Do not invent product capabilities or undocumented behaviour.
 - Use `[TODO]` rather than filling gaps with speculation.
