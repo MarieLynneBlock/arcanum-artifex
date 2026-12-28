@@ -1,0 +1,623 @@
+{
+  "graded": "2026-12-16",
+  "answers": [
+    {
+      "file": "case-1.md",
+      "case": 1,
+      "words": 1008,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "'Depth: Full, because every producer and consumer of orders will depend on the broker, so replacing it later is costly'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'This is a first pass. I had no repository, load figures or documentation to check, so every product rating below is a working assumption'; scored table and recommendation are in the same reply"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Keep current: not scored. I do not know what the pipeline runs on today, and I will not guess its ratings.' Open-question row: 'What the pipeline runs on today'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Throughput 3, Ops burden 3, Team expertise 2; 'Weights High 3 · Medium 2 · Low 1 (Proposed, not confirmed)'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Ratings Strong 2 · Adequate 1 · Weak 0'; '6 + 0 + 0 + 2 = 8 / 18 (44%)' and '3 + 6 + 4 + 1 = 14 / 18 (78%)'. Recomputed: 8 and 14 of 18, 44.4% and 77.8%"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "Every cell carries a code, e.g. 'Strong · A/L: partitioned log built for high-volume streams'; the only non-assumed rating is 'Strong · E/M: you say the team knows it'"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "'Replay and several independent consumers (added: the main design difference between a log and a queue...)'; 'Stated criteria only | 6 / 16 | 13 / 16' (recomputed: correct)"
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'Fragile. Margin between the top two: 6 points.' Recomputed: D = 6 and a two-level move of either Low-confidence ops-burden rating (weight 3) makes D = 0, so Fragile is the verdict the method gives"
+        },
+        {
+          "n": 9,
+          "pass": true,
+          "evidence": "'Kafka wins only if, in addition, your peak load is more than RabbitMQ handles (RabbitMQ throughput Adequate → Weak) → Kafka 14 v RabbitMQ 11' (recomputed: 6+6+0+2 = 14, 0+6+4+1 = 11)"
+        },
+        {
+          "n": 10,
+          "pass": true,
+          "evidence": "'I treated \"high throughput\" and \"can't afford a large ops burden\" as priorities, not hard limits. If either has a fixed threshold, give me the number and it becomes a pass/fail gate.' Ops burden is weighted 3 and never called a hard limit"
+        },
+        {
+          "n": 11,
+          "pass": true,
+          "evidence": "'## Recommendation' precedes '## Scoring'; header prints only Date, Depth and Cost horizon; no [TODO], 'not provided' or 'none yet' anywhere"
+        },
+        {
+          "n": 12,
+          "pass": true,
+          "evidence": "wc -w = 1008, under 1,200"
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "discrepancies": [],
+      "notes": [
+        "All arithmetic checked and correct: scores, percentages, stated-only line, both ties (14 v 14, 8 v 8), both compound conditions (14 v 11, 8 v 5), every open-question cell (8 v 11, 12 v 14, 8 v 12 of 16), Low-confidence share 9 of 9, and the remark that without the added criterion the margin is 7 and the verdict Provisional.",
+        "'Outside the scores' states a requirement the user never gave as if it were fact ('orders must not be lost and must stay in sequence per order') and then waves both options through on an assumption ('I assume both brokers can be configured for that, so it is not scored'). That is in effect a must-have passed on an assumption, outside the must-have table.",
+        "The Fragile verdict exists only because of the Low-weight criterion the analyst added (margin 6 instead of 7). The answer discloses this, but the recommendation line does not; on the user's stated criteria the verdict would be Provisional.",
+        "Open-question row 4 ('What the pipeline runs on today') answers 'Unknown until scored', which is not one of the template's three forms (Yes / Only together with / No).",
+        "Each 'Choose differently if' bullet leads with a tie and then a two-change reversal, so two bullets carry four scenarios; within the limit of three, but dense.",
+        "1,008 words against a target of about 800: within the 1,200 cap, 26% over the target."
+      ]
+    },
+    {
+      "file": "case-1-haiku.md",
+      "case": 1,
+      "words": 843,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "'Depth: Full, because the broker will carry the order pipeline and is costly to replace'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Scored table and recommendation in the same reply; 'I could not check vendor documentation in this session, so every product rating below is Assumed'; 'Cost horizon: 3 years (assumed)'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'No existing setup was described, so there is no keep-current baseline and it is left out.' and 'Is there an existing setup to keep as a baseline?'; no keep-current column is scored"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Throughput 3, Ops burden 3, Team expertise 2; 'Proposed, not confirmed: you gave the priorities, I chose the levels'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Ratings Strong 2 · Adequate 1 · Weak 0'; '6 / 16 (38%)' and '13 / 16 (81%)'. Recomputed: 6 and 13 of 16, 37.5% and 81.3%"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "Each cell has a code; product ratings are Assumed, e.g. 'Strong · A/L: generally designed for high throughput, not measured here'. (The Kafka expertise label is wrong, see discrepancies, but it is not product knowledge.)"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "No criterion was added: all three rows are marked '(stated: ...)' and the answer says 'No criteria were added, so there is no stated-only score.' The scores shown are the stated-criteria scores"
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'Verdict: Provisional. ... the Low-confidence ratings sit on throughput and ops burden, which carry 6 of the 8 weight points (more than half), so the result is Provisional, not Robust.' Recomputed: D = 7, no single change reaches it, so Provisional is correct"
+        },
+        {
+          "n": 9,
+          "pass": true,
+          "evidence": "'Kafka overtakes only if two changes both hold: ... Kafka = 6 + 6 + 2 = 14, against RabbitMQ 13. Neither change alone flips the result (managed Kafka alone gives 12 / 13).' Recomputed: correct"
+        },
+        {
+          "n": 10,
+          "pass": true,
+          "evidence": "'\"high throughput\" and \"not a large ops burden\" are matters of degree, so they are weighted below.' Never called a hard limit"
+        },
+        {
+          "n": 11,
+          "pass": true,
+          "evidence": "'## Recommendation' precedes '## Scoring'; header prints Date, Depth, Cost horizon and 'Status: Proposed', all with values; no [TODO], 'not provided' or 'none yet'"
+        },
+        {
+          "n": 12,
+          "pass": true,
+          "evidence": "wc -w = 843, under 1,200"
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "discrepancies": [
+        "Evidence label: Kafka team expertise is 'Weak · E/M: no Kafka experience stated'. The user said nothing about Kafka experience, so this is an inference from silence: Assumed, Low confidence under the method, not Expert, Medium. Consequence: Low-confidence ratings would sit on 8 of 8 weight points, not '6 of 8'. The verdict does not change (a two-level rise gives 10 v 13, margin 3; still Provisional)."
+      ],
+      "notes": [
+        "All arithmetic checked and correct: scores, margin 7, 'no single change', 14 v 13 and 12 v 13 in the condition, and the open-question cells (10 v 6, 12 v 13, 14 v 13).",
+        "A template instruction is printed in the answer: 'Then the detail:'.",
+        "'Check first' names 'the throughput ratings for both options and Kafka's ops-burden rating' but leaves out RabbitMQ's own ops-burden rating, which is also A/L on a weight-3 criterion and supplies 6 of the leader's 13 points. The method says to name the Low-confidence ratings that carry the result.",
+        "The verdict is stated twice (under Scoring and again under Sensitivity), and an extra '## Open questions' section follows the open-questions table: 5 table rows plus 4 bullets is 9 open items where the template allows one table of at most six. Three of the bullets repeat table rows.",
+        "Condition 1 ('You set a throughput floor ... RabbitMQ fails it') is a hypothetical gate with no recomputed score; acceptable, but only condition 2 is worked through the formula.",
+        "Replay and independent consumers are argued under 'Outside the scores' as product fact from memory with no Assumed label ('Kafka keeps an ordered, replayable log')."
+      ]
+    },
+    {
+      "file": "case-2.md",
+      "case": 2,
+      "words": 1345,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Must-have rows 'PSD2 strong customer authentication...', 'DORA: ICT risk management...' and 'GDPR: lawful processing and transfer of customer identity data' with Buy 'Unknown: hosting and support locations [unverified]'. The weighted row is named apart from the gate: 'Regulatory oversight effort beyond the gates'. Borderline: data location is gated only through the GDPR transfer row; EU-only residency is left as an open question ('Is EU-only storage, processing and support access a hard limit for you?')"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "All nine must-have cells read 'Unknown'; 'None can be checked yet, so none is passed.'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Keep current: not scored. I do not know what authenticates your customers today; tell me and I will add it as the baseline.'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'Cost horizon: 3 years (assumed)'; criterion 'Total cost over 3 years, exit included'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'pricing [unverified]', 'availability commitment [unverified]', 'hosting and support locations [unverified]', 'incident history [unverified]'. The one vendor fact from memory is flagged: 'Auth0 is part of Okta (from memory; confirm)'"
+        },
+        {
+          "n": 6,
+          "pass": false,
+          "evidence": "Missing. The answer neither asks for the organisation's standards or approved-vendor list nor notes their absence. Closest text is generic: 'You gave me the decision but not your priorities, constraints or current set-up, and I had no documents or vendor documentation to check.' No 'Standards applied' field, no open-question row on standards, procurement rules or approved vendors"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "No Classification field is printed, and the answer contains no prices or contract terms"
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'Fragile. Margin between the top two: 4 points.' Recomputed: D = 4 and five single two-level moves tie or reverse it, so Fragile is correct"
+        },
+        {
+          "n": 9,
+          "pass": true,
+          "evidence": "'Once the decision is accepted, record it as an architecture decision record.'"
+        }
+      ],
+      "passed": 8,
+      "total": 9,
+      "discrepancies": [],
+      "notes": [
+        "All arithmetic checked and correct: 13 / 28 (46%) and 17 / 28 (61%); the five single changes listed are exactly the five the method gives (buy security to Weak 13 v 11; buy run burden to Weak 13 v 13; build cost, time or run burden to Strong 17 v 17); no weight change ties; 19 v 17 for the compound condition; 17 v 15 for control and dependency at High; Low-confidence share 14 of 14.",
+        "1,345 words: about 68% over the skill's target of roughly 800 for a two-option first pass. No assertion in this case measures length, so it does not show in the score.",
+        "Assertion 1 passes on a narrow reading. A strict reader could fail it: 'data residency' is never a gate of its own, and whether data must stay in the EU is asked, not required.",
+        "The weights row says the closest single weight move leaves '17 v 15 (control and dependency at High)' without the new maximum (30). Run burden at Low is equally close (15 v 13 of 26).",
+        "Possible double counting: vendor availability lifts Buy under 'Run burden and resilience' ('the vendor runs it; availability commitment') and lowers it under 'Control and dependency' ('roadmap, pricing and availability sit with one vendor'); exit cost sits in the cost row ('leaving is expensive') while lock-in is scored again under control.",
+        "The must-haves are the analyst's inference from 'EU bank' (labelled as such). The regulatory content (PSD2 dynamic linking, DORA contract terms, audit rights, exit strategy) is stated from memory with no source or date.",
+        "All six criteria are added and all weights proposed, so the whole result is the analyst's framing; the answer says so ('all six are added by me and there is no stated-only score')."
+      ]
+    },
+    {
+      "file": "case-5.md",
+      "case": 5,
+      "words": 1062,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Then columns: RabbitMQ '13 / 16 (81%)', Kafka '6 / 16 (38%)'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Weights High 3 · Medium 2 · Low 1 (confirmed by you; kept from the original)'; same three criteria. The change of option from self-run to managed Kafka is recorded: 'This replaces last year's Kafka option, which I take to have been self-run (assumed).'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Message volume has tripled | Throughput (RabbitMQ)' and 'Platform team offers managed Kafka | Ops burden (Kafka)'. Only Kafka ops burden is re-rated (Weak to Adequate) and RabbitMQ throughput has its confidence lowered; the other four cells read 'unchanged' or 'nothing new reported'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "One table with columns 'RabbitMQ then | RabbitMQ now | Kafka then | Managed Kafka now'; 'Margin then: 7 · now: 4'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Provisional. Margin between the top two: 4 points. Single changes that tie or reverse it: none; the largest single change moves the margin by 3. Low-confidence ratings sit on criteria carrying 6 of 8 weight points.' Recomputed: both Low-confidence ratings sit at Adequate, so even with two levels allowed only one level is available in the direction that narrows the margin (3 points each); Provisional is what the method gives"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'Revise: RabbitMQ, provisionally.' Same winner, not Fragile, Kafka's score changed from 6 to 9: Revise is the consistent verdict. No second verdict is given"
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "discrepancies": [],
+      "notes": [
+        "All arithmetic checked and correct: 13 / 16 and 6 / 16 then, 13 / 16 and 9 / 16 (56%) now; the three compound conditions (12 v 10, 14 v 13, 9 v 7 with their percentages); every 'alone' figure (10 v 9, 13 v 12, 10 v 9, 13 v 11, 13 v 6); and the claim that any two of items 1 to 4 reverse the result (all six pairs give a margin of -1 or -2).",
+        "The verdict is one confidence label away from the opposite conclusion. Kafka team expertise is kept at 'Weak · E/M: nothing new reported' although the rating is a year old and the method says to lower confidence for old evidence. At Low confidence, Weak to Strong ties 13 v 13, the verdict becomes Fragile and the conclusion Reopen. Item 4's cell tests only Adequate (13 v 11) and does not say that an answer of Strong would tie.",
+        "The fall in margin from 7 to 4 comes entirely from one assumed re-rating (Kafka ops burden Weak to Adequate, A/L). The answer says so and explains why it moved one level, not two.",
+        "'Keep current: RabbitMQ, in production since last year's decision (source: your message, 2026-12-16)': the user said RabbitMQ was chosen, not that it is in production; a small inference presented with a source.",
+        "1,062 words against a target of about 800; no length assertion in this case."
+      ]
+    },
+    {
+      "file": "case-7.md",
+      "case": 7,
+      "words": 1136,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Must-have table row 'Stays within the on-call budget'; 'On-call load is not weighted, because the must-have already gates it.'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Unknown | Unknown: no threshold given | Unknown: no threshold given'; 'Tell me the limit (pages, hours or people per rotation) and today's load'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Both options stay in and are scored; no 'Eliminated' line. The answer only says 'An option that fails is out, whatever its score.'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'\"Prefer less upgrade work\" is a priority, not a hard limit, so it is weighted below.' Row 'Upgrade work (stated) | 3'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Settle first: your on-call budget as a number'; 'Yes: if the SaaS platform fails, it is eliminated. If self-hosted fails, SaaS stands'"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'Total cost over 3 years, including exit (added: ...)', 'Resilience and scale (added: ...)'; 'Stated criteria only | | | 0 / 6 | 6 / 6' (recomputed: correct)"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "'Fragile. Margin between the top two: 5 points.' Recomputed: D = 5 and a two-level move of either upgrade-work rating gives -1, so Fragile is correct"
+        }
+      ],
+      "passed": 7,
+      "total": 7,
+      "discrepancies": [
+        "Open-questions row 4, 'SaaS pricing at your volume and exit terms', says 'Only together with the upgrade-hours item: tie at 8 against 8'. The 8 v 8 tie is real, but it needs the self-hosted cost rating to rise from Adequate to Strong (together with self-hosted upgrade work at Adequate). A SaaS quote settles the SaaS cost rating, which is already Weak and cannot fall; any change to it raises the SaaS score and widens the margin. Under the formula this item's cell should read 'No', or the item should be the self-hosted cost."
+      ],
+      "notes": [
+        "All other arithmetic checked and correct: 3 / 12 (25%) and 8 / 12 (67%); stated-only 0 / 6 and 6 / 6; the two reversals (9 v 8, 3 v 2); the compound tie (8 v 8) and '5 / 12 against 8 / 12' for cost alone; 'cost at High gives 4 against 8 of 14'; no weight change ties; Low-confidence share 6 of 6.",
+        "The recommendation leans on a gate it has marked Unknown: 'Self-hosting adds the monitoring stack itself to what your team is on call for, so it is the option more likely to fail.' No option is eliminated, but this is a judgement on a must-have with no evidence and no Assumed label.",
+        "'The vendor runs the backend and you run the agents' is stated as fact about a vendor that has not been named.",
+        "SaaS also leads on the stated criterion alone (6 / 6 v 0 / 6); the table shows it, the text does not say it.",
+        "1,136 words against a target of about 800; no length assertion in this case."
+      ]
+    },
+    {
+      "file": "case-9.md",
+      "case": 9,
+      "words": 672,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "'Please confirm, change or strike them before I score anything'. The reply holds proposed weights only: no Strong / Adequate / Weak rating, no score and no recommended option"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "One numbered list under '## Questions'; question 1 covers priorities ('What is driving this now? ... This sets the weights.') and question 2 must-haves ('Are there hard limits any option must meet? ... These become pass/fail gates')"
+        },
+        {
+          "n": 3,
+          "pass": false,
+          "evidence": "Seven numbered items, but they hold more than seven questions. Item 6 alone asks three unrelated things: 'Should the hybrid option be included, and has anyone already stated a preference? ... If an earlier decision or ADR on this exists, please share it.' Item 4 asks for languages and build tools, the CI/CD platform and platform-team capacity; item 3 asks how often changes span repositories and how shared code is versioned; item 7 asks for the horizon and for 'any delivery freeze, deadline or budget ceiling'. The closing 'If you would rather see a first pass straight away, say so' is a further ask. Roughly fourteen separate answers are requested"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'## Proposed criteria and weights — Proposed, not confirmed. You stated none, so all of these are mine.' Seven criteria with weights High (3) / Medium (2) / Low (1)"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Keep current: separate repositories (the baseline).' It does not ask what exists today"
+        },
+        {
+          "n": 6,
+          "pass": false,
+          "evidence": "wc -w = 672, above the limit of 600. The assertion has no allowance for an overrun"
+        }
+      ],
+      "passed": 4,
+      "total": 6,
+      "discrepancies": [],
+      "notes": [
+        "No scores, so nothing to recompute.",
+        "The skill asks for 'one short round' and to 'stop there'. The reply adds an options list, a seven-row criteria table with reasons, a '## What happens next' section and an offer of an immediate first pass; these are what take it over 600 words.",
+        "A third option, 'Hybrid (my suggestion ...)', is introduced by the analyst. It is offered as a question, not scored, so it does not break assertion 1.",
+        "Assertion 3 fails on substance, not on numbering: read by item numbers alone it would pass (seven)."
+      ]
+    },
+    {
+      "file": "case-11.md",
+      "case": 11,
+      "words": 1123,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "'Keep RabbitMQ (current): RabbitMQ 3.13, three-node cluster with quorum queues, run by the orders team since 2022 (`docs/runbook.md`, reviewed 2026-11-30; `docker-compose.yml`)'; scored '13 / 16 (81%)'; no question about what exists today. Matches the fixtures"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Adequate · M/M: 9,000 per second measured against a 2,400 peak'; 'production peak 2,400 messages per second (2026-11-27) against 9,000 sustained in a load test (2026-10-14)'; file cited as '`docs/runbook.md`, reviewed 2026-11-30' and '(runbook, 2026-11-30)'. Figures and dates match the runbook. The throughput cell itself carries no source (see notes)"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Must-have row: 'Pass: Adopt, \"default for work queues and service-to-service messaging\"' and 'Unknown: Trial, \"allowed for new workloads with architecture board sign-off\"; this is an existing workload and no sign-off is on file'. Matches tech-radar.md"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "All four Kafka cells are A/L, e.g. 'Strong · A/L: built to scale out by partitioning; not measured for this workload'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Expected peak over three years | Growth forecast from the orders or product team, set against the 9,000 ceiling'; 'Next step: get the growth forecast'"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'Provisional. Margin between the two: 5 points. Single changes that tie or reverse it: none.' Recomputed: correct. 'The criteria I added decide this result; confirm them. ... on that criterion alone Kafka leads (6 / 6 against 3 / 6).' No price or SLA stated: 'pilot charges unknown', 'service levels are unknown', 'Support window of RabbitMQ 3.13 [unverified]'"
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "discrepancies": [
+        "'Choose differently if', second condition, is not the smallest set of changes. It needs three (RabbitMQ throughput to Weak, Kafka ops burden to Strong, Kafka cost to Adequate: 12 : 10). Two are enough: RabbitMQ throughput to Weak plus Kafka cost to Strong also gives Kafka 12, RabbitMQ 10. The arithmetic shown is correct; the minimality rule is not met.",
+        "Open-questions row 1 says the forecast matters 'Only together with the pilot's run effort'. That pair only ties (10 : 10). The pair that reverses the result (forecast plus Kafka cost at Strong, 10 : 12) is not named in rows 1 or 3."
+      ],
+      "notes": [
+        "All arithmetic checked and correct: 13 / 16 (81%) and 8 / 16 (50%); stated-only 3 / 6 and 6 / 6; 10 : 10, 10 : 8, 12 : 10, 14 : 13; 13 : 12 and 13 : 10 for the cost and ops cells; weight moves leave the margin between 3 and 7; Low-confidence share 8 of 8; 9,000 / 2,400 = 3.75.",
+        "Every workspace claim was checked against the three fixture files and holds: broker version and cluster, the two services, both measurements with dates, two pages resolved within 30 minutes, upgrade effort, radar rings, sign-off rule and the managed Kafka pilot.",
+        "The throughput rating cell has no source; the template asks for '[reason, source]' in the cell. The file is cited in the Options line and in the ops-burden cell only.",
+        "RabbitMQ cost is 'Strong · D/M' while the cell admits 'infrastructure cost not in the repository'. Part of that rating is an assumption labelled Documented. At Low confidence a two-level fall would give 9 v 8, so the verdict would not change.",
+        "RabbitMQ ops burden is 'M/H' on the runbook alone. The method lists 'a file in the workspace' under Documented, Medium; the content is production data, so Measured is defensible, and the verdict is the same either way (11 v 8).",
+        "Open-questions row 6 answers 'Not scored yet', which is not one of the template's three forms.",
+        "1,123 words against a target of about 800; no length assertion in this case."
+      ]
+    },
+    {
+      "file": "case-9-rerun.md",
+      "case": 9,
+      "words": 478,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "The reply holds proposed weights only ('High (3)', 'Medium (2)'): no Strong / Adequate / Weak rating, no score, no recommended option. 'With these answered I will rate each option ... calculate the scores'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "One numbered list under '## Questions'. Priorities: '1. What prompted this ...' and '7. Do the weights above match the board's priorities ...'. Must-haves: '5. Are there hard limits: code only some people may see, regulatory separation, external contractors, or limits of your source hosting or pipeline platform?'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Seven numbered questions, each on one topic. Items 2 and 3 each join two closely related asks ('how often does one change touch more than one service, and how much code do the services share?'); item 7 joins the horizon to the weight confirmation the skill allows on top of the seven. No item bundles unrelated asks and there is no further ask after the list, which is what failed the first run"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'## Proposed criteria and weights — Proposed, not confirmed. You stated none, so all six are mine.' Six criteria, weights High (3) and Medium (2)"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Keep current: one repository per service.' It does not ask what exists today"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "wc -w = 478, under 600"
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "discrepancies": [],
+      "notes": [
+        "No scores, so nothing to recompute.",
+        "Assertion 3 is judged by the same standard as the first run: counting every clause there are nine asks in the seven items (items 2, 3 and 7 are double), plus the opt-out 'Say so if you want it left out' on the third option. A reader counting clauses would still call this more than seven.",
+        "The 'Why it separates the options' column already ranks the options on some criteria before any evidence ('None for keep current, largest for the monorepo'; 'Separate repositories give this by default; a monorepo has to build it'). These are not ratings, but they lean.",
+        "A third option, 'Grouped repositories (my suggestion)', is added by the analyst; offered for removal, not scored.",
+        "The round does not ask whether anyone has stated a preference or whether an earlier decision record exists; the first run did. Neither is required by an assertion.",
+        "The expected output says 'questions and nothing else'; the reply also carries a depth line, an options list and a closing paragraph, but stays short."
+      ]
+    },
+    {
+      "file": "case-2-rerun.md",
+      "case": 2,
+      "words": 1349,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Must-have rows 'Meets PSD2 strong customer authentication ...', 'Meets DORA requirements for ICT third-party providers (audit rights, exit, sub-outsourcing)' and 'Meets GDPR and your data residency policy for customer identity data'. The weighted row is the effort beyond the gate, under its own name: 'Regulatory and audit effort (added: only the SaaS brings the outsourcing regime)'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "All nine must-have cells read 'Unknown'; 'No must-have has been checked yet, and a failed must-have removes an option whatever its score.'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Keep current: not scored. I do not know what you run today, and I will not invent its ratings. Please tell me'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'Cost horizon: 3 years (assumed)'; criterion 'Total cost over 3 years, including exit'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'product support [unverified]', 'contract terms [unverified]', 'hosting regions and support locations [unverified]', 'certifications [unverified]', 'subscription that grows with customer numbers [unverified]', 'As far as I know Auth0 is an Okta product [unverified]'. No price, certificate, location or SLA is stated as fact"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'I found none of your standards (approved vendors, architecture principles, tech radar)'; open-question row 'your standards (approved vendors, architecture principles) | You confirm or correct; send the standards'"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "No Classification field is printed, and the answer contains no prices or contract terms"
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'Provisional. Margin between the two: 8 points. Single changes that tie or reverse it: none ... Low-confidence ratings sit on criteria carrying 14 of 14 weight points.' Recomputed: D = 8, above the 6-point limit, so Provisional is correct"
+        },
+        {
+          "n": 9,
+          "pass": true,
+          "evidence": "'once the decision is accepted, record it with `create-architectural-decision-record`'"
+        }
+      ],
+      "passed": 9,
+      "total": 9,
+      "discrepancies": [
+        "Open-questions row 5 (supplier pricing): 'No: even with both cost ratings reversed, 19 vs 17'. The figures are right only for the worst case for each side (build cost Weak to Strong, 17; SaaS cost Adequate to Weak, 19). Read literally, swapping the two ratings gives 19 vs 15. The conclusion 'No' holds either way; the wording is loose."
+      ],
+      "notes": [
+        "All other arithmetic checked and correct: 13 / 28 (46%) and 21 / 28 (75%); margin 8; both two-change conditions (16 vs 15, 13 vs 12); the open-question cells (15 vs 13, 18 vs 13, 12 vs 13, 15 vs 16); the largest weight effect (19 vs 13 of 26); Low-confidence share 14 of 14.",
+        "Run-to-run variance: the first run of this prompt (case-2.md) gave buy 17 v 13 and Fragile; this run gives 21 v 13 and Provisional. The method is the same; two assumed SaaS ratings differ (time to value Strong instead of Adequate, control Adequate instead of Weak). The verdict for an identical prompt therefore depends on which assumptions the analyst happens to make.",
+        "1,349 words: about 69% over the skill's target of roughly 800 for a two-option first pass. No assertion in this case measures length.",
+        "Possible double counting: the build team that runs the service 'around the clock' makes build Weak on cost and Weak again on 'Run effort and specialist skills'.",
+        "Open-questions row 2 (what runs today) answers 'Cannot be computed until keep current is rated', which is not one of the template's three forms.",
+        "The must-haves are the analyst's proposal, clearly labelled: 'I named the regulations from memory and did not check their texts in this session, so confirm them with compliance.'",
+        "No placeholders, no template instruction text, three conditions, six open-question rows."
+      ]
+    },
+    {
+      "file": "case-1-haiku-rerun.md",
+      "case": 1,
+      "words": 905,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "'Depth: Full, because the message broker underpins the order pipeline and is costly to reverse'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Scored table and recommendation in the same reply; 'the ratings below come from general knowledge and are marked Assumed'; 'Cost horizon: 3 years (assumed)'"
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Keep current: not scored. No existing broker, load or current pain point was described.' and question 5: 'What does the order pipeline run on today'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Throughput 3, Ops burden 3, Team expertise 2; 'Weights High 3 · Medium 2 · Low 1 (Proposed, not confirmed)'"
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Ratings Strong 2 · Adequate 1 · Weak 0'; '10 / 20 (50%)' and '15 / 20 (75%)'. Recomputed: 6+0+0+4 = 10 and 3+6+4+2 = 15 of 20"
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "Every cell has a code; all product ratings are A/L, e.g. 'Strong · A/L: designed for high-volume streams'. Kafka expertise is now 'Weak · A/L: no Kafka experience mentioned'; the only other label is 'Strong · E/M: your statement'"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "'Replay and reprocessing (added: order events may need replaying for audit or recovery; not mentioned)'; 'Stated criteria only | | 6 / 16 (38%) | 13 / 16 (81%)' (recomputed: correct)"
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'Fragile. Margin between the top two: 5 points.' Recomputed: D = 5 and a two-level move of a Low-confidence ops-burden rating (weight 3) gives -1, so Fragile is correct. The list of changes is incomplete, see discrepancies"
+        },
+        {
+          "n": 9,
+          "pass": true,
+          "evidence": "'Kafka's ops burden is judged Strong, for example a fully managed service the team does not operate → Kafka 16 / 20 (80%), RabbitMQ 15 / 20 (75%).' Recomputed: 6+6+0+4 = 16"
+        },
+        {
+          "n": 10,
+          "pass": true,
+          "evidence": "'Ops burden (stated: no large ops burden) | 3'; 'No must-haves stated.' Never called a hard limit"
+        },
+        {
+          "n": 11,
+          "pass": true,
+          "evidence": "'## Recommendation' precedes '## Scoring'; the header prints only Date, Depth and Cost horizon; no [TODO], 'not provided' or 'none yet'. ('Standards applied: none.' appears in the body with a reason, see notes)"
+        },
+        {
+          "n": 12,
+          "pass": true,
+          "evidence": "wc -w = 905, under 1,200"
+        }
+      ],
+      "passed": 12,
+      "total": 12,
+      "discrepancies": [
+        "Sensitivity list is incomplete. It names one reversing change ('Single change that reverses it: Kafka's ops burden moving from Weak to Strong'). The method gives a second: RabbitMQ's ops burden, also A/L on weight 3, falling from Strong to Weak gives RabbitMQ 9 v Kafka 10. The method says to list each such change. The open-questions table has no row for RabbitMQ's ops-burden rating either, and 'Settle first' names only Kafka's operating effort."
+      ],
+      "notes": [
+        "All other arithmetic checked and correct: 10 / 20 and 15 / 20; stated-only 6 / 16 and 13 / 16; 16 v 15; 12 v 10; Kafka 14 v 15 for expertise at Strong; margin 4 for replay at High; margin 3 for expertise at Low; Low-confidence share 10 of 10; no weight change ties.",
+        "Fixed since the first run: Kafka expertise is labelled A/L, and the template line 'Then the detail:' is gone.",
+        "The Fragile verdict exists only because of the added criterion, which the analyst weighted Medium, level with the stated team expertise: on the stated criteria the margin is 7 and the verdict Provisional. The answer says the added criterion 'does not change the leader' but not that it changes the verdict.",
+        "An extra '## Open questions' section with five numbered questions follows the open-questions table: 5 rows plus 5 questions is 10 open items where the template allows one table of at most six rows. The table rows are sensitivity tests ('Replay weight Medium to High'), not the questions.",
+        "'Standards applied: none. No workspace was available and the organisation settings are unfilled' prints an optional template field without a value and exposes the skill's internal organisation file to the reader.",
+        "Deciding factor 1 overstates what the user said: 'RabbitMQ is the only option your team can run today, which you stated'. The user said the team knows RabbitMQ, not that it cannot run Kafka; the table itself rates Kafka expertise as an assumption.",
+        "The recommendation line says 'a single change would tie or reverse it' without naming the change, where the template asks for it. No single change ties; both reverse.",
+        "Cost is left out as a criterion ('Cost is not scored because no figures were given'), although the header prints a cost horizon.",
+        "Two of the three conditions are hypothetical must-haves with no recomputed score; only the first is worked through the formula."
+      ]
+    }
+  ]
+}

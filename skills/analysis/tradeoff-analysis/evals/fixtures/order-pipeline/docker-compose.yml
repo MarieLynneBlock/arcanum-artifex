@@ -1,0 +1,22 @@
+# Fictional workspace for eval case 11. Not a working deployment.
+services:
+  orders-api:
+    build: ./orders-api
+    environment:
+      BROKER_URL: amqp://orders:orders@rabbitmq:5672/orders
+    depends_on:
+      - rabbitmq
+
+  fulfilment-worker:
+    build: ./fulfilment-worker
+    environment:
+      BROKER_URL: amqp://orders:orders@rabbitmq:5672/orders
+      PREFETCH: "50"
+    depends_on:
+      - rabbitmq
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"

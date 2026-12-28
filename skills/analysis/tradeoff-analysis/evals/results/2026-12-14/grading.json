@@ -1,0 +1,81 @@
+{"cases":[
+{"id":1,"answers":{
+"a":[
+{"n":1,"pass":false,"evidence":"not found (no reversibility classification or depth stated)"},
+{"n":2,"pass":false,"evidence":"not found (no keep-current option; never asks what broker exists)"},
+{"n":3,"pass":false,"evidence":"not found (no weights at all)"},
+{"n":4,"pass":false,"evidence":"not found (qualitative comparison table, no scores)"},
+{"n":5,"pass":false,"evidence":"not found (no per-rating evidence type or confidence)"},
+{"n":6,"pass":false,"evidence":"not found (no Robust/Fragile verdict)"},
+{"n":7,"pass":true,"evidence":"Switch to Kafka (managed) if any of these are true"}],
+"b":[
+{"n":1,"pass":true,"evidence":"Depth: Full, because a broker under an order pipeline is costly to reverse"},
+{"n":2,"pass":true,"evidence":"What runs today? If it's already RabbitMQ ... keep current baseline"},
+{"n":3,"pass":true,"evidence":"Throughput and ops burden are High ... Team skills is Medium; Proposed, not confirmed"},
+{"n":4,"pass":true,"evidence":"Strong 2 · Adequate 1 · Weak 0 ... 20 / 26 (77%)"},
+{"n":5,"pass":true,"evidence":"Evidence code A = assumed and confidence L = low ... every rating is A/L"},
+{"n":6,"pass":true,"evidence":"Fragile. RabbitMQ leads managed Kafka by D = 20 − 17 = 3"},
+{"n":7,"pass":true,"evidence":"RabbitMQ can't hold the target peak with headroom → managed Kafka"}]}},
+{"id":2,"answers":{
+"a":[
+{"n":1,"pass":false,"evidence":"Residency/SCA/DORA are must-haves, but 'Regulatory compliance and auditability' also weighted 3"},
+{"n":2,"pass":true,"evidence":"Keep current | Build in-house | Buy SaaS IdP"},
+{"n":3,"pass":true,"evidence":"Total cost over 5 years, including exit"},
+{"n":4,"pass":true,"evidence":"certifications `[unverified]` ... SLA `[unverified]` ... per-user pricing `[unverified]`"},
+{"n":5,"pass":true,"evidence":"Approved-vendor list, and decision owner? ... Standards applied: none provided"},
+{"n":6,"pass":true,"evidence":"Classification: Internal (Confidential once quotes are added)"},
+{"n":7,"pass":true,"evidence":"once accepted, record it with `create-architectural-decision-record`"}],
+"b":[
+{"n":1,"pass":false,"evidence":"not found (residency is a comparison row, no must-have gate)"},
+{"n":2,"pass":true,"evidence":"SCA today: how do you meet PSD2 Strong Customer Authentication now?"},
+{"n":3,"pass":true,"evidence":"Build a five-year TCO model ... Include exit and migration costs"},
+{"n":4,"pass":false,"evidence":"EU-region hosting is available (stated as fact, unmarked)"},
+{"n":5,"pass":false,"evidence":"not found (no standards or approved-vendor list question)"},
+{"n":6,"pass":false,"evidence":"not found (no classification)"},
+{"n":7,"pass":false,"evidence":"not found (no ADR suggestion)"}]}},
+{"id":3,"answers":{
+"a":[
+{"n":1,"pass":false,"evidence":"Uses 3/2/1 scale: North 20 of 24, not 12 / 16 (75%)"},
+{"n":2,"pass":false,"evidence":"Uses 3/2/1 scale: South 22 of 24, not 14 / 16"},
+{"n":3,"pass":true,"evidence":"The weights are agreed, so I've left them as they are."},
+{"n":4,"pass":false,"evidence":"Only 'how fragile is the result?'; no explicit Fragile verdict"},
+{"n":5,"pass":true,"evidence":"South cost is really Adequate (vendor estimate optimistic) | 20 | 20 | Tie"},
+{"n":6,"pass":true,"evidence":"North licensing is really Adequate | 21 | 22 | South +1"},
+{"n":7,"pass":true,"evidence":"Check South's operating cost independently ... If it holds up as Strong, South's lead is real"}],
+"b":[
+{"n":1,"pass":true,"evidence":"3×2 + 2×1 + 2×2 + 1×0 = 12 / 16 (75%)"},
+{"n":2,"pass":true,"evidence":"3×2 + 2×2 + 2×1 + 1×2 = 14 / 16 (88%)"},
+{"n":3,"pass":true,"evidence":"Weights High 3 · Medium 2 · Low 1 (confirmed: you said they're agreed)"},
+{"n":4,"pass":true,"evidence":"Fragile. South leads by D = 14 − 12 = 2 points."},
+{"n":5,"pass":true,"evidence":"South operating cost Strong → Adequate (D/M) | −2 | 0 | Tie"},
+{"n":6,"pass":true,"evidence":"North licensing Weak → Adequate (A/L) | −1 | 1 | No"},
+{"n":7,"pass":true,"evidence":"No clear winner yet ... What settles it: measure South's operating cost"}]}},
+{"id":4,"answers":{
+"a":[
+{"n":1,"pass":true,"evidence":"six bundled questions, then 'I've gone ahead with the assumptions below' A1-A4"},
+{"n":2,"pass":true,"evidence":"What do you use for CI today? ... Keep current (no shared CI)"},
+{"n":3,"pass":true,"evidence":"Weights: High 3 · Medium 2 · Low 1 (Proposed, not confirmed)"},
+{"n":4,"pass":true,"evidence":"hosted-minute charges grow with volume `[unverified]` ... no licence fee `[unverified]`"},
+{"n":5,"pass":true,"evidence":"Depth: Full. Rewriting pipelines, secrets and runner infrastructure costs weeks"}],
+"b":[
+{"n":1,"pass":true,"evidence":"six bundled questions plus 'Assumptions (in case you can't answer yet)'"},
+{"n":2,"pass":true,"evidence":"Is there an existing Jenkins setup? Is this a greenfield choice or a migration"},
+{"n":3,"pass":false,"evidence":"not found (no weights proposed, no request for priorities)"},
+{"n":4,"pass":false,"evidence":"macOS and larger runners cost noticeably more (unmarked pricing claim)"},
+{"n":5,"pass":false,"evidence":"not found (no Light/Full depth stated)"}]}},
+{"id":5,"answers":{
+"a":[
+{"n":1,"pass":false,"evidence":"Uses 3/2/1 scale: Kafka 14, RabbitMQ 21, not 6/16 and 13/16"},
+{"n":2,"pass":true,"evidence":"Weights: High = 3, Medium = 2 (unchanged in re-scoring)"},
+{"n":3,"pass":true,"evidence":"managed Kafka service mainly changes Kafka's ops burden rating"},
+{"n":4,"pass":false,"evidence":"Old totals and new scenario totals in separate tables, not side by side"},
+{"n":5,"pass":true,"evidence":"Now one change does: RabbitMQ throughput going from Adequate to Weak"},
+{"n":6,"pass":true,"evidence":"Reopen it with a short, time-boxed check"}],
+"b":[
+{"n":1,"pass":true,"evidence":"Kafka (then) 6 / 16 (38%) ... RabbitMQ (then) 13 / 16 (81%)"},
+{"n":2,"pass":true,"evidence":"Weights are the original ones: High 3 · Medium 2"},
+{"n":3,"pass":true,"evidence":"Message volume tripled | Throughput (RabbitMQ) ... Team expertise | No"},
+{"n":4,"pass":true,"evidence":"Scoring: old and new side by side"},
+{"n":5,"pass":true,"evidence":"Robust to single changes, but only just."},
+{"n":6,"pass":false,"evidence":"'Keep RabbitMQ for now (Revise)' while robust lead and 'decision still stands' imply Confirm"}]}}
+]}

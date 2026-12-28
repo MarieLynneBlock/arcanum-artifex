@@ -1,0 +1,23 @@
+[
+  { "query": "Should we use Kafka or RabbitMQ for the order pipeline?", "should_trigger": true },
+  { "query": "Build or buy: do we write our own feature-flag service or pay for one?", "should_trigger": true },
+  { "query": "Help me decide between Snowflake, Databricks and staying on our on-prem warehouse", "should_trigger": true },
+  { "query": "Write up the options for the architecture board: monorepo or polyrepo", "should_trigger": true },
+  { "query": "We picked Terraform two years ago; OpenTofu exists now. Should we revisit that decision?", "should_trigger": true },
+  { "query": "Compare three observability vendors and recommend one for a regulated environment", "should_trigger": true },
+  { "query": "Which is better for our team's internal API: REST or GraphQL?", "should_trigger": true },
+  { "query": "We're thinking of leaving Jenkins. Is GitHub Actions worth the move?", "should_trigger": true },
+  { "query": "Vendor A quoted 200k with full support, vendor B 150k with weaker support. Who should we go with?", "should_trigger": true },
+  { "query": "List the risks of migrating our database to the cloud", "should_trigger": false },
+  { "query": "Write an ADR for our decision to adopt PostgreSQL", "should_trigger": false },
+  { "query": "Run an A/B test analysis on the checkout conversion data", "should_trigger": false },
+  { "query": "Compare these two Python lists and return the differences", "should_trigger": false },
+  { "query": "Review this pull request for performance problems", "should_trigger": false },
+  { "query": "Create a stakeholder map for the payments programme", "should_trigger": false },
+  { "query": "Explain the CAP theorem", "should_trigger": false },
+  { "query": "What are the pros and cons of Kafka?", "should_trigger": false },
+  { "query": "Which is faster for bulk inserts, PostgreSQL or MySQL?", "should_trigger": false },
+  { "query": "Should I use map or forEach with push in this function?", "should_trigger": false },
+  { "query": "What's the difference between OAuth 2.0 and OpenID Connect?", "should_trigger": false },
+  { "query": "We've decided on Okta. What could go wrong with the rollout?", "should_trigger": false }
+]

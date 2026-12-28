@@ -1,130 +1,85 @@
 ---
 name: tradeoff-analysis
 description: >-
-  Provides a structured framework for comparing options under uncertainty. It surfaces criteria,
-  weights them by stated priorities, scores each option, and produces a transparent recommendation
-  — including the conditions under which a different option would be the right call.
-version: 1.0.0
-tags:
-  - decision-making
-  - trade-offs
-  - comparison
-  - options-analysis
+  Compares two or more options against weighted criteria and produces an auditable recommendation:
+  the source of every rating, one fixed scoring formula, how robust the result is, and the
+  conditions under which another option wins. Use when deciding between technologies, vendors,
+  tools, architectures or approaches: "should we use X or Y?", "which is better for us?", "help me
+  decide between…", build vs buy, vendor or tool selection, a write-up of options for stakeholders
+  or an architecture board, or re-examining an earlier decision because something changed. Not for
+  assessing the risks of a single option (use risk-analysis), recording a decision that is already
+  made (use create-architectural-decision-record), factual comparisons with no decision behind
+  them, or small code-level choices one person can change in an hour.
 metadata:
   skill-author: 'Marie-Lynne Block'
+  version: '3.0.0'
 ---
 
-## What this skill does
+# Trade-off analysis
 
-Provides a structured framework for comparing options under uncertainty. It surfaces criteria, weights them by stated priorities, scores each option, and produces a transparent recommendation — including the conditions under which a different option would be the right call.
+Compare options so that someone who was not in the room can check every step: where each rating came from, weights set before scoring, one fixed formula, and a statement of how easily the result could flip. The arithmetic is fixed. The criteria, weights and ratings are judgement, so the report shows whose judgement each one is and how much of the result rests on assumptions.
 
-## When to use it
+## Workflow
 
-- User asks "should we use X or Y?", "which approach is better?", or "help me decide between…".
-- User needs to document a decision and its rationale for a team or stakeholder.
-- User wants to understand the trade-offs before committing to a direction.
-- User is revisiting a past decision to validate or challenge it.
+1. **Name the decision** as one question with its scope: "Which message broker should the order pipeline use for the next three years?"
 
-## Instructions
+2. **Set the depth** by how hard the choice is to undo, and say which and why.
+   - **No scoring:** one person could change it in an hour (a code idiom, a style preference). Answer directly in a few sentences and stop.
+   - **Light:** cheap to undo within weeks (a library behind an interface, a tooling trial). Follow the Light depth section below.
+   - **Full:** costly or impossible to reverse (platform, database, vendor contract, public API), or the user wants a write-up for stakeholders or a board. When in doubt, Full.
 
-1. **Name the decision.** State the decision being made in one sentence as a question (e.g., "Which message broker should we use for the order pipeline?").
+3. **Look before you ask.** Check what you can reach before you ask or assume anything:
+   - the workspace (dependency manifests, infrastructure and pipeline code, runbooks, ADRs, earlier reports) for what exists today, its load and the standards that apply;
+   - files the user supplied;
+   - the team's rules in [references/team-rules.md](references/team-rules.md), where its lines are filled in;
+   - official documentation for vendor facts, when you have search or fetch tools.
 
-2. **Enumerate the options.** List all options under consideration. If the user has provided fewer than two, ask for alternatives before proceeding.
+   Cite what you use with its source and date. If you found no standards to apply (tech radar, approved vendors, architecture principles), say so and ask for them.
 
-3. **Elicit criteria.** Identify the decision criteria from the user's context. Group into:
-   - **Must-haves** (constraints that disqualify options if not met)
-   - **Optimisation criteria** (factors to weigh and compare)
+4. **List the options.** Include **keep current** as a baseline, or say why there is none. If you could not find out what exists today, leave it unscored and ask; never invent its ratings. With fewer than two real options, ask for alternatives and stop.
 
-   Common criteria to consider: cost, performance, operational complexity, team expertise, vendor lock-in, time to implement, scalability, security, ecosystem maturity.
+5. **Set criteria.**
+   - **Must-haves** are pass/fail gates. Mandatory must-haves from the team rules always go here. A fixed ceiling or ban the user states ("we cannot exceed our on-call budget", "data must stay in the EU") is a must-have even without a number: until it can be checked it is Unknown for every option, and you ask for the threshold.
+   - **A matter of degree** ("can't afford a large ops burden", "we'd prefer less on-call") is a weighted criterion at High. Call it a priority, not a hard limit.
+   - **Weighted criteria** start with the ones the user stated. Add one only when leaving it out would hide a real difference between the options; mark it `(added)` with the reason. [references/criteria.md](references/criteria.md) lists candidates. Keep to 4–8 in total and merge overlaps. Never weight what a must-have already gates: if something varies beyond the gate, weight that under its own name (must-have "meets DORA", weighted "audit effort"). Express cost as total cost over the horizon, including exit cost.
 
-4. **Weight the criteria.** If the user has stated priorities, assign relative weights (High / Medium / Low or a 1–5 scale). Make weights explicit, not hidden.
+6. **Set weights before scoring:** High = 3, Medium = 2, Low = 1. A weight the user did not give is yours: propose it with a reason and mark the weights **Proposed, not confirmed**. Never change weights or criteria yourself after seeing scores. If the user changes them after seeing scores, apply the change, show both results and record that it came after scoring.
 
-5. **Score each option.** For each optimisation criterion, rate each option (`Strong` / `Adequate` / `Weak`) with a brief justification. Apply must-haves as pass/fail gates first.
+7. **Ask once, or not at all.**
+   - **Ask first** only when the user wants a paper for a board or stakeholders and you would have to guess the priorities or the must-haves. Send one short round of about 400 words and stop there: at most seven one-line questions, only those whose answer could change the result, plus your proposed criteria and weights for confirmation.
+   - **Otherwise, and whenever you cannot ask, do not wait.** Deliver a first pass in the same answer: label each gap as an assumption and put the questions in the report's open-questions table.
 
-6. **Identify the dominant option.** Summarise which option scores best overall. Note any criteria where a different option clearly wins.
+8. **Gate, rate, score.** Drop options that fail a must-have. A must-have you cannot check against evidence is Unknown, never passed on an assumption; the option stays in as an open question. Rate the rest Strong / Adequate / Weak with a one-line reason, an evidence type and a confidence level. What you know about a product from memory is Assumed. Calculate the scores, the score on the user's stated criteria alone (when you added any), and the sensitivity verdict exactly as in [references/scoring-method.md](references/scoring-method.md). Show the arithmetic.
 
-7. **State the recommendation** with explicit conditions: "We recommend X. If [condition], Y becomes the better choice."
+9. **Recommend, by verdict.**
+   - **Robust:** recommend the leader.
+   - **Provisional:** recommend the leader provisionally and name the assumptions to check first, heaviest criterion first.
+   - **Fragile:** say which option leads, which single change would tie or reverse it, and what information settles that. Do not present it as settled.
+   - **Tied scores:** say there is no clear winner and what would separate the options.
 
-8. **Produce the report** using the output format below.
+   Then give the two or three deciding factors and the conditions under which an alternative wins. Work out each condition with the formula and show the resulting scores; a condition that only holds together with another must say so, and must be the smallest set of changes that does it. If a different option leads on the user's stated criteria alone, say so up front: the criteria you added decide the result, and the user should confirm them. Note any qualitative factor that overrides the numbers, and why.
 
-## Output format
+10. **Write the report** from [assets/tradeoff-report.md](assets/tradeoff-report.md): recommendation first, evidence after. Aim for about 1,000 words, tables included, for a first pass with two options; more options or a board paper may need more. Print an optional field only when you have its value, never a placeholder. Once the decision is accepted, suggest recording it with `create-architectural-decision-record`.
 
-```markdown
-# Trade-off Analysis: [Decision question]
+## Light depth
 
-**Date:** YYYY-MM-DD  
-**Decision owner:** [name or team]  
-**Options considered:** [Option A, Option B, …]
+A short answer of about 400 words from [assets/tradeoff-report-light.md](assets/tradeoff-report-light.md), with nothing the template has no place for. The workflow is the same, with these differences:
 
----
+- **Never stop to ask.** Label each gap as an assumption and end with at most three questions that could change the answer. The one exception: with fewer than two real options, say there is nothing to compare yet, suggest two or three alternatives, and stop without scoring.
+- **Evidence:** use what is in the conversation and a quick look at the workspace. No evidence codes and no sensitivity verdict; mark a rating `(assumed)` when nothing supports it.
+- **Criteria:** 3–5, without `(added)` marks. Filled-in mandatory must-haves from the team rules still apply.
+- **Keep current:** if you do not know what exists today, leave it out and say so under assumptions.
 
-## Must-haves (pass/fail)
+## Re-examining an earlier decision
 
-| Criterion         | Option A | Option B |
-|-------------------|----------|----------|
-| [constraint]      | Pass / Fail | Pass / Fail |
+Start from the original report or ADR, looking for it in the workspace before asking. Without it, run a fresh analysis and say so. Keep the original criteria and weights unless the user says priorities changed. List what is new, re-rate only what it affects, and show old and new scores side by side in the template's re-examination section. Conclude with exactly one verdict:
 
-*Options that fail any must-have are eliminated from further analysis.*
+- **Confirm:** same winner, not Fragile, and no score, condition or risk changed.
+- **Revise:** same winner, not Fragile, but scores, conditions or risks changed; update the record.
+- **Reopen:** a different winner, a tie, or the result is now Fragile.
 
----
+## Rules
 
-## Comparison
-
-**Criteria weights:** [High = 3, Medium = 2, Low = 1]
-
-| Criterion         | Weight | Option A | Option B | Notes |
-|-------------------|--------|----------|----------|-------|
-| [criterion]       | High   | Strong   | Adequate | ...   |
-| [criterion]       | Medium | Weak     | Strong   | ...   |
-
----
-
-## Summary scores
-
-| Option   | Weighted score | Strengths                  | Weaknesses              |
-|----------|---------------|----------------------------|-------------------------|
-| Option A | [n/total]     | ...                        | ...                     |
-| Option B | [n/total]     | ...                        | ...                     |
-
----
-
-## Recommendation
-
-**Recommended:** [Option]
-
-**Reasoning:** [2–3 sentences explaining the dominant factors.]
-
-**Choose differently if:**
-- [Condition 1] → prefer [alternative]
-- [Condition 2] → prefer [alternative]
-
----
-
-## Risks of the recommended option
-
-- [Risk 1]
-- [Risk 2]
-
-## Open questions
-
-- [Any unknowns that could change the recommendation]
-```
-
-## Examples
-
-### Example 1 — Message broker selection
-
-**Input:** "Should we use Kafka or RabbitMQ for our order pipeline? We need high throughput, the team knows RabbitMQ, and we can't afford a large ops burden."  
-**Expected output:** Trade-off report weighting throughput (High), ops burden (High), and team expertise (Medium). Recommendation section stating which wins and under what conditions the other is better.
-
-### Example 2 — Build vs. buy
-
-**Input:** "We're deciding whether to build our own auth system or use an existing provider."  
-**Expected output:** Report identifying must-haves (compliance requirements), scoring options on security, time to market, long-term cost, and control. Clear recommendation with the condition that triggers the alternative.
-
-## Notes
-
-- If criteria are missing or ambiguous, ask one targeted clarifying question before scoring.
-- Do not hide weights or scoring inside a narrative — keep them in the table so the reasoning is auditable.
-- Avoid the recommendation being purely score-mechanical: note qualitative factors that override the numbers if relevant.
-- A "no clear winner" result is a valid output when options are genuinely close — state what new information would break the tie.
+- **No vendor facts from memory.** Pricing, licence terms, certifications, SLAs, support dates and roadmaps count only if the user supplied them or you found them in step 3, with source and date. Otherwise mark them `[unverified]` and list them as open questions.
+- **Stay neutral.** Score a preferred option like the others and record the stated preference.
+- **Classify only on grounds.** Mark the report Confidential when it contains pricing or contract terms, or use the level the team rules set. Otherwise print no classification.

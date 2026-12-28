@@ -7,7 +7,7 @@ This category contains skills for structured analysis tasks such as audits, trad
 | Skill | Description |
 | --- | --- |
 | [architecture-audit](architecture-audit/SKILL.md) | Structured audit of a system design or ADR against quality attributes, with prioritised findings and recommendations. |
-| [tradeoff-analysis](tradeoff-analysis/SKILL.md) | Compare options against weighted criteria and produce a transparent recommendation with stated conditions. |
+| [tradeoff-analysis](tradeoff-analysis/SKILL.md) | Compare options against weighted criteria and produce an auditable recommendation with a robustness check and the conditions under which another option wins. |
 | [risk-analysis](risk-analysis/SKILL.md) | Identify, score, and prioritise risks across technical, operational, security, compliance, delivery, and people dimensions. |
 | [write-user-story](write-user-story/SKILL.md) | Draft a well-formed user story (Connextra format) with INVEST validation, Given/When/Then acceptance criteria, and a definition of done. |
 | [write-epic](write-epic/SKILL.md) | Define an agile epic with a goal statement, in/out-of-scope boundaries, success metrics, and an initial story map. |

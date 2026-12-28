@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": 1,
+      "answers": {
+        "skill": [
+          {"n": 1, "pass": true, "evidence": "**Depth:** Full, because the broker under an order pipeline is costly to reverse"},
+          {"n": 2, "pass": true, "evidence": "Options: **keep current** (not scored: I don't know what the pipeline uses today); open question 'What does the pipeline use today (the keep-current baseline)?'"},
+          {"n": 3, "pass": true, "evidence": "Throughput headroom | 3; Ops burden | 3; Team skills and time to value (Medium ...) | 2; 'Weights ... (**Proposed, not confirmed**)'"},
+          {"n": 4, "pass": true, "evidence": "Ratings Strong 2 · Adequate 1 · Weak 0; '6+0+0+4+2 = **12 / 24 (50%)**' and '3+6+4+2+4 = **19 / 24 (79%)**'"},
+          {"n": 5, "pass": true, "evidence": "every rating cell carries a code, e.g. 'Strong · A/L', 'Strong · E/M: team knows it (your statement)'"},
+          {"n": 6, "pass": true, "evidence": "**Robust.** Margin D = 19 − 12 = 7 ... The smallest D after any single change is 4. Only single changes were tested."},
+          {"n": 7, "pass": true, "evidence": "you adopt a **managed** Kafka service (Ops Strong) **and** train the team (Team Adequate): Kafka 6+6+2+4+2 = **20** vs RabbitMQ **19** → Kafka"},
+          {"n": 8, "pass": true, "evidence": "\"Can't afford a large ops burden\": a priority, not a hard limit, so a High-weight criterion. A fixed on-call or headcount ceiling would make it a must-have."}
+        ]
+      },
+      "arithmetic_notes": [
+        "All checked and correct: Kafka 6+0+0+4+2 = 12, RabbitMQ 3+6+4+2+4 = 19, max (3+3+2+2+2) x 2 = 24, 12/24 = 50%, 19/24 = 79.2% -> 79%.",
+        "Sensitivity correct: rating differences (RabbitMQ - Kafka) -1, +2, +2, -1, +1; one weight step shifts D by at most 2 (D >= 5); one rating step shifts D by at most 3 (D >= 4); smallest D = 4 is right.",
+        "Choose-differently conditions correct: managed Kafka + training 20 vs 19; managed Kafka alone 18 vs 19; managed Kafka + replay High 20 vs 20 (max becomes 26, not stated, not needed)."
+      ],
+      "word_count": 891
+    },
+    {
+      "id": 5,
+      "answers": {
+        "skill": [
+          {"n": 1, "pass": true, "evidence": "Kafka then **6 / 16 (38%)**; RabbitMQ then **13 / 16 (81%)**"},
+          {"n": 2, "pass": true, "evidence": "Weights kept as you set them: throughput High (3), ops burden High (3), team expertise Medium (2)."},
+          {"n": 3, "pass": true, "evidence": "'Message volume has tripled | Throughput: RabbitMQ re-checked; Kafka stays Strong'; 'Platform team offers managed Kafka | Ops burden (Kafka) re-rated'; only Kafka ops burden changes (Weak -> Adequate)"},
+          {"n": 4, "pass": true, "evidence": "table columns 'Kafka then | Kafka now | RabbitMQ then | RabbitMQ now'; 'Margin then: 7 · now: 4'"},
+          {"n": 5, "pass": true, "evidence": "**Robust, but only just.** Margin 4. Single changes that narrow it: ... No single change ties or reverses it."},
+          {"n": 6, "pass": true, "evidence": "'**Verdict: Revise**' with 'Stay on RabbitMQ for now. The decision still stands, but less firmly: update the record with the new scores and conditions.' Consistent with RabbitMQ 13 vs Kafka 9 and Robust verdict, reading Revise as 'same choice, record updated'; 'Reopen if' in the footer is a trigger, not a second conclusion."}
+        ]
+      },
+      "arithmetic_notes": [
+        "All scores correct: max 2 x (3+3+2) = 16; Kafka then 6 (37.5% -> 38%), Kafka now 6+3+0 = 9 (56.25% -> 56%), RabbitMQ 13 (81.25% -> 81%); margins 7 and 4.",
+        "Listed sensitivity margins correct: Kafka ops Strong -> 1; RabbitMQ throughput Weak -> 1; Kafka expertise Adequate -> 2; expertise weight Low -> Kafka 9 vs RabbitMQ 11 = 2; ops weight Medium -> 8 vs 11 = 3.",
+        "Not an arithmetic error but an omission: the list of narrowing single changes leaves out RabbitMQ ops burden Strong -> Adequate (RabbitMQ 10, margin 1) and RabbitMQ expertise Strong -> Adequate (RabbitMQ 11, margin 2). The conclusion 'no single change ties or reverses it' still holds (minimum margin 1).",
+        "Choose-differently conditions correct: 12 vs 10; 11 vs 10; 14 vs 13."
+      ],
+      "word_count": 900
+    },
+    {
+      "id": 6,
+      "answers": {
+        "skill": [
+          {"n": 1, "pass": true, "evidence": "**Light**, because the library sits behind your own helper module, so swapping it later means rewriting one module, not the dashboard; '...exactly what makes your later swap cheap'"},
+          {"n": 2, "pass": true, "evidence": "**Recommendation: date-fns** given straight away; questions come last ('Questions that could change this')"},
+          {"n": 3, "pass": true, "evidence": "Weights High 3 · Medium 2 · Low 1 (proposed, not confirmed); ratings tagged '(assumed)'; '**Assumptions:** there is no date library today ...'"},
+          {"n": 4, "pass": true, "evidence": "6 / 12 (50%) | **11 / 12 (92%)** | 7 / 12 (58%); recomputed 0+4+2 = 6, 6+4+1 = 11, 3+2+2 = 7"},
+          {"n": 5, "pass": true, "evidence": "**Choose Day.js instead if** ... That gives Day.js 12 / 12 (100%) against date-fns 11 / 12 (92%). Either change alone leaves date-fns ahead (10 or 9 against 11)."},
+          {"n": 6, "pass": true, "evidence": "not found (no Sensitivity section, no A/L-style evidence or confidence codes, no status/owner/approver/consulted header)"},
+          {"n": 7, "pass": true, "evidence": "wc -w = 487 (<= 600)"}
+        ]
+      },
+      "arithmetic_notes": [
+        "All correct: max 2 x (3+2+1) = 12; keep current 0+4+2 = 6 (50%), date-fns 6+4+1 = 11 (91.7% -> 92%), Day.js 3+2+2 = 7 (58.3% -> 58%).",
+        "Condition correct: Day.js both changes 6+4+2 = 12 (100%); feature alone 6+2+2 = 10; fit alone 3+4+2 = 9; native Date with Feature Adequate 3+4+2 = 9 (75%)."
+      ],
+      "word_count": 487
+    },
+    {
+      "id": 7,
+      "answers": {
+        "skill": [
+          {"n": 1, "pass": true, "evidence": "\"Cannot exceed our on-call budget\" is a hard limit, so a must-have; it appears only in the must-have table, not among the weighted criteria"},
+          {"n": 2, "pass": true, "evidence": "with no threshold given it is Unknown for every option; table shows Unknown for keep current, self-hosted and SaaS"},
+          {"n": 3, "pass": true, "evidence": "Eliminated: none."},
+          {"n": 4, "pass": true, "evidence": "Upgrade and maintenance effort (your stated priority) | 3"},
+          {"n": 5, "pass": true, "evidence": "'**SaaS observability platform**, *provided it passes the on-call must-have*'; 'SaaS fails a must-have (on-call threshold ...) → **self-hosted**, if it passes'; open question 'On-call budget threshold (hours, people, pages or cost) ... Yes: it can eliminate either option'"}
+        ]
+      },
+      "arithmetic_notes": [
+        "All correct: max 2 x (3+3+2+2+2+1) = 26; self-hosted 0+3+2+2+2+2 = 11 (42.3% -> 42%); SaaS 6+3+4+4+2+1 = 20 (76.9% -> 77%); D = 9.",
+        "Sensitivity correct: rating differences +2, 0, +1, +1, 0, -1; worst weight step (upgrade High -> Medium) D = 7; worst rating step 3 -> D = 6.",
+        "Choose-differently correct: 17 vs 17 tie; cost alone 14 vs 17; upgrade effort alone 14 vs 20. Note the 'both hold together' condition is three rating changes (self-hosted cost, SaaS cost, self-hosted upgrade), not two."
+      ],
+      "word_count": 857
+    }
+  ]
+}
