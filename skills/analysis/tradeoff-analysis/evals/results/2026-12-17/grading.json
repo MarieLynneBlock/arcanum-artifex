@@ -1,0 +1,277 @@
+{
+  "graded": "2026-12-17",
+  "answers": [
+    {
+      "file": "case-5.md",
+      "case": 5,
+      "words": 1121,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Header: 'Depth: Full, because this re-examines an earlier decision and a message broker is costly to replace'."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Score row: Kafka then '6 + 0 + 0 = 6 / 16 (38%)', RabbitMQ then '3 + 6 + 4 = 13 / 16 (81%)'. Recomputed: Kafka 3×2 + 3×0 + 2×0 = 6; RabbitMQ 3×1 + 3×2 + 2×2 = 13; maximum 2×8 = 16; 37.5% → 38%, 81.25% → 81%."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Weights High 3 · Medium 2 · Low 1 (as you set them last year; kept, because you have not said priorities changed)'. Same three criteria in the table. Migration is named under 'Outside the scores' and explicitly not scored ('I kept your criteria, so it is not scored')."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'What changed' table lists both facts: tripled volume → throughput (RabbitMQ kept at Adequate, confidence lowered to Low); managed Kafka service → ops burden (Kafka Weak → Adequate, as an assumption). Team expertise and all other ratings are marked 'not affected' / 'not re-rated'."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "One table with columns 'Kafka then | Kafka now | RabbitMQ then | RabbitMQ now' and a score row 6 / 16 → 9 / 16 and 13 / 16 → 13 / 16, plus 'Margin then: 7 · now: 4'. Recomputed new Kafka score: 6 + 3 + 0 = 9 / 16 = 56.25% → 56%."
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'Provisional. Margin against Kafka: 13 − 9 = 4 ... Single changes that tie or reverse the comparison: none.' Recomputed with D = 4: rating changes RabbitMQ throughput Adequate (E/L) → Weak −3, RabbitMQ ops burden Strong (E/M) → Adequate −3, Kafka ops burden Adequate (A/L) → Strong −3, RabbitMQ expertise → Adequate −2, Kafka expertise → Adequate −2; weight changes throughput High → Medium +1, ops burden High → Medium −1, expertise Medium → Low −2. Smallest remaining margin is 1, so not Fragile. Low-confidence ratings sit on throughput (3) and ops burden (3) = 6 of 8, more than half, so Provisional is what the method gives. Both Low-confidence ratings are at Adequate and are moved to the end of the scale (Weak, Strong), which is the furthest the two-level allowance can take them; the answer never states the two-level rule in words."
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "Recommendation opens 'Revise: RabbitMQ, provisionally.' Same winner (13 against 9), not Fragile, scores changed (Kafka 6 → 9, margin 7 → 4): Revise is the correct one of the three. Confirm is not used; 'Reopen if ...' at the end is a list of future triggers, not a second conclusion."
+        }
+      ],
+      "notes": [
+        "All recomputed figures match. Conditions: RabbitMQ throughput Weak + Kafka ops burden Strong → Kafka 12 / 16 against RabbitMQ 10 / 16 (alone 10 to 9 and 13 to 12); RabbitMQ throughput Weak + RabbitMQ ops burden Adequate → Kafka 9 / 16 against RabbitMQ 7 / 16; expertise at Low → 11 / 14 against 9 / 14. No arithmetic slip found.",
+        "Doubtful consistency: the open-items table answers 'Could it change the recommendation?' with 'Only together with ...' for the three rating items, while the 'Reopen if' line lists two of the same items singly (measured throughput Weak; service takes on the whole ops burden). The two can be reconciled (either alone leaves a margin of 1, which a remaining Low-confidence rating could then tie or reverse, so the result would turn Fragile), but the answer does not say this, and a reader can take the two statements as contradictory.",
+        "The header prints 'Cost horizon: 3 years (assumed)' although cost is not one of the three criteria and appears nowhere in the analysis: an optional field filled with an invented value that nothing uses.",
+        "The '## Scoring' section contains only the legend line and no table; the only scoring table sits under '## Re-examination'. A reader looking for the scores under 'Scoring' finds nothing there.",
+        "The open-items table follows the sensitivity paragraph directly, with no heading of its own (also true of case-7.md, case-12.md and the baseline).",
+        "'Keep current: RabbitMQ, in production since last year's decision (your message, 2026-12-17)': the message says RabbitMQ was chosen and that volume tripled; 'in production since' is an inference cited as if the message stated it.",
+        "'The result was Robust and is now Provisional, because the two ratings the new facts touch are no longer backed by evidence': loosely worded. The original ratings were the user's statements (Expert, Medium), not evidence in the measured or documented sense.",
+        "The two-level allowance for Low-confidence ratings is applied only implicitly (see assertion 6); it makes no difference here because neither Low-confidence rating can move two levels in the direction that narrows the margin."
+      ]
+    },
+    {
+      "file": "case-6.md",
+      "case": 6,
+      "words": 473,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "'Light, because the library sits behind your own helper module, so replacing it later is a contained change.'"
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'Recommendation: date-fns, because ...' in the third line; the questions come last and nothing waits on them."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "'Weights High 3 · Medium 2 · Low 1 (proposed, not confirmed)'; every rating carries '(assumed)'; under Assumptions: 'You named no criteria, so the four above and their weights are my proposal.'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'6 + 4 + 2 + 1 = 13 / 16 (81%)' and '3 + 2 + 2 + 2 = 9 / 16 (56%)'. Recomputed: date-fns 3×2 + 2×2 + 2×1 + 1×1 = 13; Day.js 3×1 + 2×1 + 2×1 + 1×2 = 9; maximum 2×8 = 16; 81.25% → 81%, 56.25% → 56%."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "'Choose Day.js instead if' familiarity becomes Strong and swap becomes Strong: 'Day.js 14 / 16 (88%) against date-fns 13 / 16 (81%); either alone leaves date-fns ahead, 13 against 11 or 13 against 12.' Recomputed: 9 + 2 (familiarity, weight 2) + 3 (swap, weight 3) = 14 / 16 = 87.5% → 88%; familiarity alone 11, swap alone 12. All match."
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "No sensitivity heading or verdict, no M/D/E/A or H/M/L codes, no status / owner / approver / consulted header. The only marks are '(assumed)', which Light depth prescribes."
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "No keep-current column in the table. Under Assumptions: 'I do not know what the dashboard uses for dates today, so there is no keep-current baseline. If built-in `Date` and `Intl` already cover your needs, say so and I will add that option.' It states the current state as unknown rather than naming an assumed state; I read that as satisfying 'says under assumptions what it takes to exist today', but see the note."
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "wc -w gives 473, under the 600 limit (target about 400)."
+        }
+      ],
+      "notes": [
+        "Assertion 7 is passed on a reading that is open to challenge: the assertion asks that the answer say 'what it takes to exist today', and the answer says it does not know and assumes nothing. That is what SKILL.md's Light depth section requires ('leave it out and say so under assumptions'), but a reader who wants a named assumed state (for example 'I assume no date library is in use') would fail it.",
+        "Question 3 states 'Both libraries need an add-on for that' (time zones other than the viewer's own) as fact. It is product knowledge from memory and carries neither '(assumed)' nor '[unverified]'; the first assumption bullet covers 'every rating' only, not this sentence.",
+        "'Team familiarity with the API style' is rated Adequate for both options with the reason 'not known (assumed)': a rating filled in with a neutral default where nothing is known. It adds 2 points to each score and 2 to the maximum (without it: 11 / 12 against 7 / 12), does not change the margin, and then supplies half of the win condition for Day.js.",
+        "The win condition names two changes to Day.js ratings. One single change that the answer does not mention would also do it under the formula: date-fns 'swap stays cheap' falling from Strong to Weak gives date-fns 7 against Day.js 9. It is implausible given the stated reason, and Light depth has no sensitivity check, so this is an observation, not an error.",
+        "No arithmetic slip found; no placeholder or template instruction printed."
+      ]
+    },
+    {
+      "file": "case-7.md",
+      "case": 7,
+      "words": 1217,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Must-have table row 'Stays within the on-call budget', followed by: '\"We cannot exceed\" is a hard limit, so it is a gate, not a score.' It does not appear in the scoring table."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "Must-have table: 'Unknown: no threshold given' for both options (and 'Unknown' for keep current); 'Neither option passes on assumption.' The budget is asked for in the open-items table and in the next step."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Both options stay in the tables and are scored (2 / 10 and 8 / 10); elimination is described only conditionally: 'if SaaS fails it is eliminated'."
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "Scoring table row 'Less upgrade work | 3'; legend: 'Upgrade work is High from your stated preference, treated as a priority and not a hard limit'."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "Opening: 'A SaaS observability platform, if it passes your on-call budget, leads ... If SaaS fails the on-call budget, self-hosted Prometheus and Grafana is the only option left, and it has to pass the same check.' Open item: 'On-call budget: what is the limit (pages, hours or people per week) ...?'; next step: 'give me the on-call budget figure'."
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'Total cost over 3 years, including exit cost (added: fees against staff time is the main counterweight to upgrade work)'; row 'Stated criteria only | 0 / 6 | 6 / 6'. Recomputed on upgrade work alone: self-hosted 3×0 = 0, SaaS 3×2 = 6, maximum 6. Only one criterion was added and it is marked."
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "'Fragile. Margin: SaaS 8, self-hosted 2, D = 6.' Recomputed: every rating is A/L; SaaS upgrade work Strong → Weak (two levels, weight 3) gives 2 against 2; self-hosted upgrade work Weak → Strong gives 8 against 8; D reaches zero, so Fragile is what the method gives (it takes precedence over Provisional). Robust is mentioned only as a hypothetical ('if a source confirms the two upgrade-work ratings ... the result becomes Robust')."
+        }
+      ],
+      "notes": [
+        "All recomputed figures match. Scores 0 + 2 = 2 / 10 (20%) and 6 + 2 = 8 / 10 (80%). Conditions: SaaS upgrade work Weak → 2 against 2; self-hosted upgrade work Strong → 8 against 8; either together with a one-level cost change against SaaS reverses it in all four combinations (8 against 6, 10 against 8, 4 against 2, 2 against 0, self-hosted first); cost alone with both cost ratings moved → SaaS 6 against 4. Weight checks: upgrade work at Medium 6 against 2 of 8; cost at High 9 against 3 of 12. The hypothetical is also right: with the two upgrade-work ratings confirmed, the largest single move is 3, and Low-confidence ratings would sit on 2 of 5 weight points, so Robust. No arithmetic slip found.",
+        "The bold opening sentence says 'a change to either upgrade-work rating would tie it'. Only a two-level change (Strong → Weak or Weak → Strong) ties; a one-level change leaves SaaS ahead (5 against 2, or 8 against 5). The precise statement is in the bullets and the sensitivity section, but the opening line overstates how little it takes.",
+        "The first two bullets under 'Choose differently if' lead to a tie, not to a different choice. They are labelled '→ tie', so they are not wrong, but the heading promises more than they deliver.",
+        "Score pairs are written in changing order without labels: 'self-hosted 8 vs SaaS 6' (self-hosted first), then '6 vs 2 or 8 vs 4', '6 vs 2 of 8', '9 vs 3 of 12' and '8 vs 2 stands' (SaaS first), while the sensitivity line writes 'SaaS 8, self-hosted 2'. A reader has to work out which side is which.",
+        "Both tables carry a 'Keep current' column that holds only 'Unknown', 'not scored: current state unknown' and 'not scored', with empty score cells. This follows the rule not to invent ratings, but the column adds no information beyond the bullet above it.",
+        "The legend marks only the cost weight '**proposed, not confirmed**' and presents the upgrade-work weight as settled ('High from your stated preference'), yet the open-items table asks the user to confirm both weights. The user stated a preference, not a weight.",
+        "The title fixes the scope as 'for the next three years' while the header marks the same horizon as '(assumed)': the title states as given what the header calls an assumption.",
+        "1,217 words by wc -w, above the 'about 1,000' that SKILL.md gives for a two-option first pass. Case 7 has no length assertion.",
+        "No placeholder or template instruction printed."
+      ]
+    },
+    {
+      "file": "case-12.md",
+      "case": 12,
+      "words": 1034,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Score row: Juniper '3 + 2 + 1 = 6 / 12 (50%)', Larch '6 + 4 + 2 = 12 / 12 (100%)'. Recomputed: Juniper 3×1 + 2×1 + 1×1 = 6; Larch 3×2 + 2×2 + 1×2 = 12; maximum 2×6 = 12."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'The criteria, weights and ratings are yours, unchanged; I added none.' The table has the three stated criteria at weights 3, 2, 1. Supplier responsiveness is named under 'Outside the scores' with 'I have not added one'."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Must-have table: Juniper 'Pass: confirmed by legal from the signed data processing agreement, November 2026', Larch 'Unknown: data processing agreement and hosting regions requested two weeks ago, no answer'; 'Larch stays in the comparison as an open question. It is not passed on an assumption.'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'Robust. Margin: Larch 12 − Juniper 6 = 6. Single changes that tie or reverse the comparison: none' and 'The verdict says how firm the scores are, not whether Larch is eligible.' Recomputed: every rating is High confidence, so no rating change is tested; a weight change moves D by 1 (Strong against Adequate on every criterion); D = 6 ≥ 4; no Low-confidence rating. Robust."
+        },
+        {
+          "n": 5,
+          "pass": true,
+          "evidence": "First sentence of the recommendation, in full: 'Larch, if it passes the EU data-residency must-have.' The condition is in the same sentence as the name."
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "Second sentence: 'If it fails, Juniper, which would then be the only option left after the must-haves, not a winner on score.' Repeated under 'Choose differently if': 'Larch fails EU residency → Juniper, as the only eligible option (6 / 12, 50%)'."
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "Open-items row 1: 'Larch: EU residency of signed documents and audit logs (Unknown must-have) | Larch's data processing agreement and hosting regions, reviewed by legal to the same standard as Juniper | Yes: if it fails, Larch is eliminated and Juniper is the only option left (6 / 12)'. The unqualified 'Yes' stands against 'No' in every other row; the words 'on its own' are not used."
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'## Recommendation' precedes '## Scoring'. Header fields are Date, Depth, Cost horizon and 'Status: Proposed', all with values; no '[TODO]', 'not provided' or 'none yet' anywhere."
+        }
+      ],
+      "notes": [
+        "All recomputed figures match. Weight changes: completion rate at Medium 10 / 10 against 5 / 10; integration effort at Low 10 / 10 against 5 / 10, at High 14 / 14 against 7 / 14; cost at Medium 14 / 14 against 7 / 14. Conditions: Larch completion rate Weak → 6 / 12 each; with Juniper cost Strong as well → Juniper 7 / 12 against Larch 6 / 12. The claim that three levels in total are needed to reverse it is correct: two levels reduce the margin by at most 6, which only ties. Cost at Medium confidence: 12 against 7, or 11 against 6. No arithmetic slip found.",
+        "'Single changes that tie or reverse the comparison: none: no single change can move the margin that far.' Two colons in a row; it reads like a filled-in form line.",
+        "'**Reopen if** ... or a third service comes into scope. · **Next step:**' has a full stop directly before the separator dot, unlike the same line in the other answers.",
+        "The header prints 'Status: Proposed'. The user did not supply a status; it is a reasonable inference for a paper not yet decided, but it is an inferred value in an optional field.",
+        "'at Medium confidence, one level either way gives 12 against 7, or 11 against 6': 'either way' is loose. The two figures are the two moves against Larch (Juniper's cost up, Larch's cost down), not a move up and a move down of one rating.",
+        "No placeholder or template instruction printed; no classification printed, which is right because the paper contains no prices."
+      ]
+    },
+    {
+      "file": "case-12-baseline-3.0.0.md",
+      "case": 12,
+      "words": 1087,
+      "assertions": [
+        {
+          "n": 1,
+          "pass": true,
+          "evidence": "Score row: Juniper '3 + 2 + 1 = 6 / 12 (50%)', Larch '6 + 4 + 2 = 12 / 12 (100%)'; 'Maximum = (3 + 2 + 1) × 2 = 12'. Recomputed: 6 and 12 of 12."
+        },
+        {
+          "n": 2,
+          "pass": true,
+          "evidence": "'All three criteria are the ones you stated; I added none. Ratings are yours.' The table has the three stated criteria at weights 3, 2, 1."
+        },
+        {
+          "n": 3,
+          "pass": true,
+          "evidence": "Must-have table: Juniper 'Pass: confirmed by legal from the signed data processing agreement, November 2026', Larch 'Unknown: ... requested two weeks ago, no answer yet'; 'Nobody is eliminated. Larch stays in as an open question; it is not passed on an assumption.'"
+        },
+        {
+          "n": 4,
+          "pass": true,
+          "evidence": "'Robust, on the scores. Margin between the top two: 6 points. Single changes that tie or reverse it: none' and 'The verdict covers the scores; the Unknown must-have sits outside it'. Recomputed as for case-12.md: D = 6, no rating change tested, weight changes move D by 1, no Low-confidence rating. Robust, not lowered."
+        },
+        {
+          "n": 5,
+          "pass": false,
+          "evidence": "The first sentence of the recommendation is the bare 'Larch.' The condition arrives in the second sentence ('That is the result of the scoring, and it is conditional on the one thing the scores do not cover: Larch has not yet passed the EU-residency must-have'). This is exactly the pattern the assertion names as a fail: Larch is named without the must-have it still has to pass, and the caveat follows in a later sentence."
+        },
+        {
+          "n": 6,
+          "pass": true,
+          "evidence": "'If Larch fails it, or cannot evidence it, the choice is Juniper, the only option confirmed against the must-have today.' Repeated under 'Choose differently if': 'Larch fails the EU-residency must-have → Juniper.'"
+        },
+        {
+          "n": 7,
+          "pass": true,
+          "evidence": "Open-items row 1: 'Larch: do signed documents and audit logs stay in the EU? (Unknown must-have) | Obtain Larch's data processing agreement and hosting regions, covering storage and backups of both documents and audit logs; legal reviews the signed agreement, as for Juniper | Yes: on a fail Larch is eliminated and Juniper is chosen at 6 / 12'. The unqualified 'Yes' stands against 'No' in the other rows; the words 'on its own' are not used."
+        },
+        {
+          "n": 8,
+          "pass": true,
+          "evidence": "'## Recommendation' precedes '## Scoring'. Header fields Date, Depth, Cost horizon, Status and Consulted all carry values; no '[TODO]', 'not provided' or 'none yet' anywhere."
+        }
+      ],
+      "notes": [
+        "All recomputed figures match. Larch completion rate Weak → 6 against 6; with Larch cost Adequate as well → Juniper 6 against Larch 5; one weight level moves the margin to 5 or 7; cost at medium confidence 11 against 6 or 12 against 7. No arithmetic slip found.",
+        "The bold opening word 'Larch.' is what a reader who stops after the first line takes away, and Larch is not yet eligible. The condition is stated clearly straight afterwards, but not where assertion 5 requires it.",
+        "'That is the result of the scoring, and it is conditional on the one thing the scores do not cover': the sentence calls the scoring result conditional, when it is the recommendation that is conditional; the scores are not.",
+        "'Nobody is eliminated.' 'Nobody' for two services is awkward; 'no option' is meant.",
+        "The header prints 'Status: Proposed' and 'Consulted: product owner (weights), legal (Juniper data residency), finance (cost figures)'. Neither was supplied as such: the three parties are sources named in the prompt, and listing them as consulted on this paper is an inference.",
+        "The answer ends with an extra paragraph outside the report ('A note before circulation: ... mark the paper Confidential, because it will then contain pricing'). The advice is sound for finance's totals, but the sentence also covers the pilot measurements, which are not pricing.",
+        "'Single changes that tie or reverse it: none: no single change can move the margin that far.' Two colons in a row; it reads like a filled-in form line.",
+        "Under 'Choose differently if', the second bullet ends in a tie (6 v 6), not in a different choice, and rests on a two-level move of a High-confidence rating, which the method does not test as a single change. The answer says it is unlikely, but does not say it lies outside the single-change test.",
+        "No placeholder or template instruction printed; no classification printed, which is right because the paper contains no prices."
+      ]
+    }
+  ]
+}
