@@ -94,9 +94,10 @@ RabbitMQ leads, D = 13 − 6 = 7.
 
 **The same scores on assumptions.** Suppose nothing had been measured and the four throughput and ops-burden ratings were all Assumed (A/L). The margin is still 7, so the result is not Fragile. But Low-confidence ratings now sit on criteria carrying 3 + 3 = 6 of the 8 weight points, more than half: **Provisional**. The report recommends RabbitMQ provisionally and names the ops-burden and throughput ratings as the ones to verify.
 
-**A close case.** With scores of 14 and 12 (D = 2), two kinds of single change can tie the result:
+**A close case.** With scores of 14 and 12 (D = 2), these single changes, among others, tie the result:
 
 - a Medium-confidence rating of the leader on a criterion weighted Medium (2) dropping one level;
-- a Low-confidence rating of the runner-up on a criterion weighted Low (1) rising two levels, from Weak to Strong.
+- a Low-confidence rating of the runner-up on a criterion weighted Low (1) rising two levels, from Weak to Strong;
+- a weight moving one level against the leader, on a criterion where the two options are two rating levels apart.
 
-Either makes it **Fragile**, and the report names those ratings as the information that settles the decision.
+Any of them makes it **Fragile**, and the report names those ratings and weights as the information that settles the decision.
