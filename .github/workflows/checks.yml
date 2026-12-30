@@ -1,0 +1,40 @@
+# The rule that no AI tool is listed as a contributor.
+# Both run on every pull request, and `main` only takes a pull request that passed.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - name: Look for an AI tool as author, committer or co-author
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          tools='claude|copilot|anthropic'
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            commits=$(git rev-list "$BEFORE..$AFTER")
+          else
+            commits=$(git rev-list -1 "$AFTER")
+          fi
+          bad=0
+          for commit in $commits; do
+            if git show -s --format='%an <%ae>%n%cn <%ce>' "$commit" | grep -Eiq "$tools" ||
+              git show -s --format=%B "$commit" | grep -Eiq "^[^a-z]*((co-authored|signed-off|assisted|generated)-by:|(co-authored|generated) (by|with)).*($tools)"; then
+              echo "AI attribution in $(git show -s --format='%h %s' "$commit")" >&2
+              bad=1
+            fi
+          done
+          [ "$bad" = 0 ]
