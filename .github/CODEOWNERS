@@ -1,0 +1,5 @@
+# A change to the checks, or to the rules for agents, needs the owner's review.
+# The ruleset on `main` enforces it.
+/.github/workflows/ @MarieLynneBlock
+/.github/CODEOWNERS @MarieLynneBlock
+/.github/copilot-instructions.md @MarieLynneBlock
