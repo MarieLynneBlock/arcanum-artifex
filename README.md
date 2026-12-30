@@ -22,6 +22,28 @@ Everything here has survived contact with real work. Skills, agents, instruction
 
 ---
 
+## Use it everywhere
+
+Clone this library once per computer, then link the few things you want in every project:
+
+```sh
+./link.sh skills/development/test-strategy
+./link.sh agents/agentic/governance/agent-governance-reviewer.agent.md
+./link.sh                                            # what is linked
+./link.sh --remove skills/development/test-strategy
+```
+
+`git pull` updates everything that is linked. Pick a selection: every linked skill takes up room in every session.
+
+| Linked | Where | For |
+| --- | --- | --- |
+| A skill | `~/.claude/skills/` and `~/.copilot/skills/` | Claude Code and Copilot |
+| An agent | `~/.copilot/agents/` | Copilot only: the agents here use Copilot's names for their tools |
+
+The script never replaces a file that is already there. It works on macOS and Linux. On Windows, or for one project, copy the folder instead.
+
+---
+
 ## Skills
 
 The main event. Skills are self-contained folders that AI tools pick up automatically when the task matches. Drop one into the right location and it activates. No wiring required.
